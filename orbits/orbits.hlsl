@@ -22,8 +22,11 @@ float3 effect(float2 uv, float2 px)
 {
     float height_px = max(resolution.y, 1.0);
     float aspect = resolution.x / height_px;
-    // Units of screen height from the middle of the canvas, y downward.
-    float2 p = float2((uv.x - 0.5) * aspect, uv.y - 0.5) / opt_size;
+    // opt_position is the place of the choice: 0 the middle of the canvas,
+    // 1 the middle of its left half, 2 the middle of its right half.
+    float middle = opt_position < 0.5 ? 0.5 : (opt_position < 1.5 ? 0.25 : 0.75);
+    // Units of screen height from that point, y downward.
+    float2 p = float2((uv.x - middle) * aspect, uv.y - 0.5) / opt_size;
     float soft = 1.5 / height_px / opt_size;
     float from_centre = length(p);
 
