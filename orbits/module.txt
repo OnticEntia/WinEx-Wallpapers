@@ -1,0 +1,13 @@
+format=3
+name=Orbits
+kind=background
+author=WinEx
+version=1.0
+description=A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.
+entry=orbits.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=size,slider,Size,1,0.5,1.4
+option=seconds,toggle,Seconds orbit,on
+option=marks,toggle,Hour marks,on
+option=trail,slider,Trails,0.5,0,1

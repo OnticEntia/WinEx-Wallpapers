@@ -1,0 +1,12 @@
+format=3
+name=Snowfall
+kind=background
+author=WinEx
+version=1.0
+description=Snow falling past a line of spruce at night.
+entry=snowfall.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=amount,slider,Snow,0.6,0.1,1
+option=wind,slider,Wind,0.2,-1,1
+option=trees,toggle,Treeline,on

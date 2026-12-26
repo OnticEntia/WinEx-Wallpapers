@@ -1,0 +1,12 @@
+format=3
+name=Ink in water
+kind=background
+author=WinEx
+version=1.0
+description=Ink curling through still water; the pointer stirs it.
+entry=ink.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=speed,slider,Speed,1,0,3
+option=amount,slider,Ink,0.5,0,1
+option=stir,toggle,Pointer stirs the ink,on

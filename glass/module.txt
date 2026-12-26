@@ -1,0 +1,12 @@
+format=3
+name=Stained glass
+kind=background
+author=WinEx
+version=1.0
+description=Leaded panes of dim coloured glass with a light moving behind them.
+entry=glass.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=size,slider,Pane size,1,0.5,2
+option=mix,slider,Second colour,0.3,0,1
+option=pointer,toggle,Light follows the pointer,on
