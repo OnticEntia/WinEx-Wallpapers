@@ -1,0 +1,7 @@
+format=1
+name=Breathing hexagons
+kind=background
+author=WinEx
+version=1.0
+description=A honeycomb whose cells light and fade in slow waves, brighter near the pointer.
+entry=hexgrid.hlsl

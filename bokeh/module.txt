@@ -1,0 +1,7 @@
+format=1
+name=Bokeh
+kind=background
+author=WinEx
+version=1.0
+description=Soft out-of-focus lights of several sizes drifting in the dark.
+entry=bokeh.hlsl

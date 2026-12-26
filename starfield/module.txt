@@ -1,0 +1,7 @@
+format=1
+name=Starfield
+kind=background
+author=WinEx
+version=1.0
+description=Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.
+entry=starfield.hlsl

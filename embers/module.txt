@@ -1,0 +1,7 @@
+format=1
+name=Rising embers
+kind=background
+author=WinEx
+version=1.0
+description=Sparks drifting up through dark smoke, in your accent colour.
+entry=embers.hlsl

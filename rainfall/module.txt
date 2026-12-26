@@ -1,0 +1,7 @@
+format=1
+name=Slow rain
+kind=background
+author=WinEx
+version=1.0
+description=Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.
+entry=rainfall.hlsl

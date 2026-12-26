@@ -1,0 +1,7 @@
+format=1
+name=Low sun
+kind=background
+author=WinEx
+version=1.0
+description=A banded sun setting behind dark hills over rippling water, under faint scanlines.
+entry=horizon.hlsl
