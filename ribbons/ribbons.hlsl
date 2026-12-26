@@ -20,7 +20,7 @@ float3 effect(float2 uv, float2 px)
 
         // The ribbon's own slow path, then its two edges around it. The
         // paths are spread over the screen however many ribbons are shown.
-        float path = 0.5 + (frac(k * 0.618 + 0.25) - 0.5) * 0.74
+        float path = 0.5 + (frac(k * 0.618 + 0.25) - 0.5) * 0.62
                    + 0.10 * sin(p.x * 0.9 + t * (0.7 + s) + k * 1.7)
                    + 0.04 * sin(p.x * 2.3 - t * 0.9 + k * 5.1);
         float a = path + 0.11 * sin(p.x * (1.2 + r) + t * 1.3 + k * 2.3);

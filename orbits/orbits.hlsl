@@ -11,7 +11,7 @@ float2 orbit(float2 p, float radius, float turn, float body, float soft)
     float ring = wx_fill(from_ring - soft * 0.35, soft);
     // How far behind the body this part of the ring is, 0..1 of a turn.
     float behind = frac(turn - wx_turn(p, float2(0.0, 0.0)));
-    float trail = exp(-behind * lerp(40.0, 3.0, opt_trail)) * wx_fill(from_ring - soft * 0.8, soft);
+    float trail = exp(-behind * lerp(40.0, 3.0, opt_trail)) * (1.0 - behind) * wx_fill(from_ring - soft * 0.8, soft);
     float d = length(p - wx_hand(float2(0.0, 0.0), turn, radius));
     float disc = wx_fill(d - body, soft);
     float glow = exp(-d / (body * 2.5)) * 0.5;

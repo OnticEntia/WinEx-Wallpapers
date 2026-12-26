@@ -24,6 +24,7 @@ float3 effect(float2 uv, float2 px)
     float second = 9.0;
     float2 pane = base;
     float2 pane_at = f;
+    float2 next_at = f;
     for (int y = -1; y <= 1; y++)
     {
         for (int x = -1; x <= 1; x++)
@@ -34,6 +35,7 @@ float3 effect(float2 uv, float2 px)
             if (d < nearest)
             {
                 second = nearest;
+                next_at = pane_at;
                 nearest = d;
                 pane = cell;
                 pane_at = at;
@@ -41,14 +43,19 @@ float3 effect(float2 uv, float2 px)
             else if (d < second)
             {
                 second = d;
+                next_at = at;
             }
         }
     }
 
-    // The lead runs where two panes are equally near.
+    // The lead runs along the border with the neighbouring pane: the
+    // line halfway between the two panes' points. It is a little heavier
+    // on larger panes.
     float soft = 1.5 * scale / height_px;
-    float gap = second - nearest;
-    float lead = 1.0 - smoothstep(0.035, 0.035 + soft * 2.0, gap);
+    float2 across = next_at - pane_at;
+    float gap = dot((pane_at + next_at) * 0.5 - f, across / max(length(across), 1e-4));
+    float width = 0.022 / sqrt(opt_size);
+    float lead = 1.0 - smoothstep(width, width + soft * 2.0, gap);
 
     // The light behind: slow clouds of it, and a lamp at the pointer.
     float2 centre = (base + pane_at) / scale;
@@ -63,7 +70,7 @@ float3 effect(float2 uv, float2 px)
     float3 tint = lerp(accent, highlight, step(1.0 - opt_mix * 0.6, hash(pane + 7.7)) * 0.7);
     float depth = 0.35 + 0.65 * pick;
     float grain = 0.85 + 0.15 * noise(g * 9.0 + pick * 50.0);
-    float bevel = 1.0 + 0.5 * exp(-gap * 14.0);
+    float bevel = 1.0 + 0.5 * exp(-gap * 22.0);
     float3 glass = tint * (0.02 + 0.24 * light) * depth * grain * bevel;
 
     float3 color = lerp(glass, float3(0.004, 0.004, 0.006), lead);
