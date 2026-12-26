@@ -11,11 +11,16 @@ float stars(float2 p, float cells, float seed)
     float2 inside = frac(g) - 0.5;
     float pick = hash(cell + seed);
     float2 where = float2(hash(cell + seed + 3.1), hash(cell + seed + 7.7)) - 0.5;
-    float d = length(inside - where * 0.7) / cells;
+    // A star keeps a quarter of a cell clear of every edge, and its light
+    // (below) fades to nothing within that reach: light that met the edge
+    // of its cell would be cut off there and show the grid as squares.
+    float d = length(inside - where * 0.5) / cells;
+    float reach = 0.25 / cells;
     float size = 0.0009 + 0.0017 * sq(hash(cell + seed + 11.3));
     float twinkle = 0.7 + 0.3 * sin(time * (0.4 + pick * 1.6) + pick * 50.0);
     // A sharp core and a little halo around it.
     float light = exp(-sq(d / size)) + 0.12 * exp(-d / (size * 2.5));
+    light *= sq(saturate(1.0 - d / reach));
     return step(0.55, pick) * light * twinkle;
 }
 
