@@ -1,0 +1,12 @@
+format=3
+name=Caustics
+kind=background
+author=WinEx
+version=1.0
+description=Sunlight rippling on the floor of shallow water, with shafts of light from above.
+entry=caustics.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=speed,slider,Speed,1,0,3
+option=scale,slider,Ripple size,1,0.5,2
+option=shafts,toggle,Shafts of light,on
