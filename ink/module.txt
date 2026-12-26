@@ -2,8 +2,9 @@ format=3
 name=Ink in water
 kind=background
 author=WinEx
-version=1.0
+version=1.1
 description=Ink curling through still water; the pointer stirs it.
+category=Nature
 entry=ink.hlsl
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.

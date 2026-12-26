@@ -2,8 +2,9 @@ format=3
 name=Stained glass
 kind=background
 author=WinEx
-version=1.0
+version=1.1
 description=Leaded panes of dim coloured glass with a light moving behind them.
+category=Abstract
 entry=glass.hlsl
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.

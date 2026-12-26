@@ -2,8 +2,9 @@ format=3
 name=Silk ribbons
 kind=background
 author=WinEx
-version=1.0
+version=1.1
 description=Wide translucent ribbons that drift and twist slowly across the dark.
+category=Abstract
 entry=ribbons.hlsl
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
