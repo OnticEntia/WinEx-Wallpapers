@@ -1,0 +1,16 @@
+WinEx module index 1
+bokeh	1.1	WinEx	bokeh.hlsl	module.txt
+caustics	1.1	WinEx	caustics.hlsl	module.txt
+circuit	1.1	WinEx	circuit.hlsl	module.txt
+contours	1.1	WinEx	contours.hlsl	module.txt
+embers	1.1	WinEx	embers.hlsl	module.txt
+facets	1.1	WinEx	facets.hlsl	module.txt
+glass	1.1	WinEx	glass.hlsl	module.txt
+hexgrid	1.1	WinEx	hexgrid.hlsl	module.txt
+horizon	1.1	WinEx	horizon.hlsl	module.txt
+ink	1.1	WinEx	ink.hlsl	module.txt
+orbits	1.2	WinEx	module.txt	orbits.hlsl
+rainfall	1.1	WinEx	module.txt	rainfall.hlsl
+ribbons	1.1	WinEx	module.txt	ribbons.hlsl
+snowfall	1.1	WinEx	module.txt	snowfall.hlsl
+starfield	1.2	WinEx	module.txt	starfield.hlsl
