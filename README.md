@@ -45,6 +45,13 @@ elsewhere are not checked by the owner of this one. WinEx applies the
 same rules to their modules, but whether to trust what they draw is for
 you to judge.
 
+WinEx keeps where each module was installed from, and goes by that, not
+by what a module says about itself. A module that did not come from the
+official collections carries a mark on its Library card, **Not official**
+or **Local**, with its source named. No other collection can replace a
+wallpaper you fetched from this one, even if it lists the same id and
+the same author.
+
 ## Licence
 
 You may copy these wallpapers, change them, and make your own from them,
@@ -99,10 +106,10 @@ A collection is a folder of module folders with an `index.txt` beside
 them, like this repository.
 
 1. Copy each module's folder into your collection's folder.
-2. Put your own name in its manifest, as `author=`. WinEx uses the
-   author to tell one publisher's module from another's: it never
-   replaces an installed module with one of the same id by a different
-   author.
+2. Put your own name in its manifest, as `author=`, so people can see
+   who made it. Give it an id of your own too: WinEx tells collections
+   apart by the address they were fetched from, and yours cannot replace
+   a module that was installed from anywhere else.
 3. Write the index, which also checks every module and refuses while one
    is broken:
 
@@ -120,39 +127,28 @@ Someone who wants your wallpapers fetches them by that address:
 winex --fetch https://example.com/your/collection
 ```
 
-That installs the modules they are missing and updates the ones they
-installed from an earlier version of yours.
+That installs the modules they are missing and updates the ones that
+came from your address, when their `version` has changed. A module they
+already have from another source under the same id is skipped, with the
+reason given, and the rest is installed. Your modules are marked **Not
+official** in their Library, with your address named.
 
 ## Working on this collection
 
-Install one folder directly while you work on it:
+To try a change, install the folder over the installed module:
 
 ```powershell
 winex --install .\<id> --replace
 ```
 
-Or fetch from your checkout as it is, index or not:
+That makes it a local module, marked **Local** in the Library, and the
+official collection no longer replaces it. To get the published one
+back, delete the module's folder in `%APPDATA%\WinEx\modules` and run
+`winex --fetch`.
 
-```powershell
-winex --fetch D:\path\to\this\folder
-```
-
-Fetching replaces an installed module only when its `version` differs, so
-use `--install --replace` to see a change you have not given a new
-version yet.
-
-To make **Get modules** and a plain `winex --fetch` read your checkout
-too, point the setting at it:
-
-```powershell
-winex --set wallpapers_source "D:\path\to\this\folder"
-```
-
-When you are done, set it back to this collection's address:
-
-```powershell
-winex --set wallpapers_source https://raw.githubusercontent.com/OnticEntia/WinEx-Wallpapers/main
-```
+Fetching from a checkout of this repository does not do this job. WinEx
+counts a checkout as another collection, so it skips every wallpaper you
+have installed from the official one.
 
 ## Publishing a change
 
