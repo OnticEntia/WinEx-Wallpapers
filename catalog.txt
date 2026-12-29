@@ -16,3 +16,4 @@ ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide t
 skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio
 snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-
 starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-
+strings	1.0	background	WinEx	Sound	-	1.0:6f9883fefc0b3942	Strings	Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.	audio

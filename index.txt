@@ -16,3 +16,4 @@ ribbons	1.1	WinEx	module.txt	ribbons.hlsl
 skyline	1.0	WinEx	module.txt	skyline.hlsl
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 starfield	1.2	WinEx	module.txt	starfield.hlsl
+strings	1.0	WinEx	module.txt	strings.hlsl

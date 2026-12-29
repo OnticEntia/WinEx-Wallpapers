@@ -1,0 +1,14 @@
+format=19
+name=Strings
+kind=background
+author=WinEx
+version=1.0
+description=Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.
+category=Sound
+entry=strings.hlsl
+reads=audio
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=count,slider,Strings,8,4,14
+option=react,slider,Reaction,1,0.3,2
+option=blur,toggle,Blur of a sounding string,on
