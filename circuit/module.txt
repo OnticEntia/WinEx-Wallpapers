@@ -2,10 +2,11 @@ format=3
 name=Circuit
 kind=background
 author=WinEx
-version=1.1
+version=1.2
 description=A circuit board of faint traces with signals running along them, busier when the processor is.
 category=Abstract
 entry=circuit.hlsl
+reads=cpu
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
 option=density,slider,Density,26,14,44
