@@ -12,5 +12,6 @@ ink	1.2	WinEx	ink.hlsl	module.txt
 orbits	1.2	WinEx	module.txt	orbits.hlsl
 rainfall	1.1	WinEx	module.txt	rainfall.hlsl
 ribbons	1.1	WinEx	module.txt	ribbons.hlsl
+skyline	1.0	WinEx	module.txt	skyline.hlsl
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 starfield	1.2	WinEx	module.txt	starfield.hlsl

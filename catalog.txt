@@ -12,5 +12,6 @@ ink	1.2	background	WinEx	Nature	-	1.2:0cefc2dd7def01ed	Ink in water	Ink curling 
 orbits	1.2	background	WinEx	Abstract	-	1.2:0f5c5e9356c637d2	Orbits	A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.	-
 rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.	-
 ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide translucent ribbons that drift and twist slowly across the dark.	-
+skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio
 snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-
 starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-

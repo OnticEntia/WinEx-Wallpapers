@@ -1,0 +1,19 @@
+format=19
+name=Skyline
+kind=background
+author=WinEx
+version=1.0
+description=The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.
+category=Sound
+entry=skyline.hlsl
+reads=audio
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+# Shape: separate bars, or one ridge line drawn through the same heights.
+option=shape,choice,Shape,bars,bars|ridge
+# Pitch: low to high from left to right, or low in the middle and higher
+# towards both sides.
+option=layout,choice,Pitch runs,across,across|outward
+option=bars,slider,Bars,64,16,96
+option=height,slider,Height,1,0.4,2
+option=water,toggle,Reflection,on
