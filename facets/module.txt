@@ -2,10 +2,11 @@ format=3
 name=Facets
 kind=background
 author=WinEx
-version=1.1
+version=1.2
 description=A sheet of triangular facets catching a slow light, like cut stone.
 category=Abstract
 entry=facets.hlsl
+reads=pointer
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
 option=size,slider,Facet size,1,0.5,2

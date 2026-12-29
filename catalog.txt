@@ -4,7 +4,7 @@ caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight ri
 circuit	1.2	background	WinEx	Abstract	-	1.2:b929aed8a77ec33a	Circuit	A circuit board of faint traces with signals running along them, busier when the processor is.	cpu
 contours	1.2	background	WinEx	Abstract	-	1.2:13ec64a56ad13226	Contours	The contour lines of a slowly shifting landscape, like a map that is never finished.	pointer
 embers	1.2	background	WinEx	Nature	-	1.2:c35b6b99a6f4f46f	Rising embers	Sparks drifting up through dark smoke, in your accent colour.	pointer
-facets	1.1	background	WinEx	Abstract	-	1.1:b84b6729b1e4903d	Facets	A sheet of triangular facets catching a slow light, like cut stone.	pointer
+facets	1.2	background	WinEx	Abstract	-	1.2:b84b6729b1e4903d	Facets	A sheet of triangular facets catching a slow light, like cut stone.	pointer
 glass	1.1	background	WinEx	Abstract	-	1.1:1e745bfcae952fb8	Stained glass	Leaded panes of dim coloured glass with a light moving behind them.	pointer
 hexgrid	1.1	background	WinEx	Abstract	-	1.1:6fc21ee5880b643f	Breathing hexagons	A honeycomb whose cells light and fade in slow waves, brighter near the pointer.	pointer
 horizon	1.1	background	WinEx	Nature	-	1.1:f2eab8520022c91a	Low sun	A banded sun setting behind dark hills over rippling water, under faint scanlines.	-

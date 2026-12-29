@@ -4,7 +4,7 @@ caustics	1.1	WinEx	caustics.hlsl	module.txt
 circuit	1.2	WinEx	circuit.hlsl	module.txt
 contours	1.2	WinEx	contours.hlsl	module.txt
 embers	1.2	WinEx	embers.hlsl	module.txt
-facets	1.1	WinEx	facets.hlsl	module.txt
+facets	1.2	WinEx	facets.hlsl	module.txt
 glass	1.1	WinEx	glass.hlsl	module.txt
 hexgrid	1.1	WinEx	hexgrid.hlsl	module.txt
 horizon	1.1	WinEx	horizon.hlsl	module.txt
