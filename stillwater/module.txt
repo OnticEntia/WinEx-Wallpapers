@@ -1,0 +1,19 @@
+format=18
+name=Stillwater
+kind=background
+author=WinEx
+version=1.0
+description=A dark mountain lake at night with living water ripples, drifting mist, fireflies and starlight. The pointer shifts the view and sends ripples across the water.
+category=Nature
+entry=stillwater.hlsl
+picture=scene.jpg
+reads=pointer
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=water,slider,Water motion,1,0,2
+option=mist,slider,Mist,0.7,0,1.5
+option=fireflies,toggle,Fireflies,on
+option=parallax,toggle,Pointer shifts the view,on
+option=ripples,toggle,Pointer ripples the water,on
+option=clock,toggle,Follow the time of day,on
+option=tint,slider,Theme tint,0.25,0,1
