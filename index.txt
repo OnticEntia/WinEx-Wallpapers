@@ -10,6 +10,7 @@ hexgrid	1.2	WinEx	hexgrid.hlsl	module.txt
 horizon	1.1	WinEx	horizon.hlsl	module.txt
 ink	1.2	WinEx	ink.hlsl	module.txt
 orbits	1.2	WinEx	module.txt	orbits.hlsl
+pulse	1.0	WinEx	module.txt	pulse.hlsl
 rainfall	1.1	WinEx	module.txt	rainfall.hlsl
 ribbons	1.1	WinEx	module.txt	ribbons.hlsl
 skyline	1.0	WinEx	module.txt	skyline.hlsl

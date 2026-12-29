@@ -1,0 +1,17 @@
+format=19
+name=Pulse
+kind=background
+author=WinEx
+version=1.0
+description=Faint rings around a soft light that swell with the bass and glint with the treble. Still when nothing plays.
+category=Sound
+entry=pulse.hlsl
+reads=audio
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+# Position: the middle of the whole background, or of its left or right
+# half, which keeps it off the gap when it is stretched over two monitors.
+option=position,choice,Position,centre,centre|left|right
+option=rings,slider,Rings,12,6,24
+option=react,slider,Reaction,1,0.3,2
+option=glints,toggle,Glints with the treble,on
