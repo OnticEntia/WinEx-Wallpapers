@@ -1,0 +1,22 @@
+format=27
+name=Chladni
+kind=background
+author=WinEx
+version=1.0
+description=Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.
+category=Sound
+entry=chladni.hlsl
+reads=audio,pointer,windows,volume
+reading=vol,volume.level,,55
+reading=muted,volume.muted,,no
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+# Position: the middle of the whole background, or of its left or right
+# half, which keeps it off the gap when it is stretched over two monitors.
+option=position,choice,Position,centre,centre|left|right
+option=detail,slider,Complexity,1,0.5,2
+option=react,slider,Reaction,1,0.3,2
+option=grain,toggle,Resonant sand,on
+option=volume,toggle,Volume scales the glow,on
+option=pointer,toggle,Pointer damps the plate,on
+option=windows,toggle,Windows bend the waves,on

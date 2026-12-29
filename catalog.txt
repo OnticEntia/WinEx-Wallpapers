@@ -1,6 +1,7 @@
 WinEx module catalog 1
 bokeh	1.1	background	WinEx	Nature	-	1.1:245643cf4218fa95	Bokeh	Soft out-of-focus lights of several sizes drifting in the dark.	-
 caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight rippling on the floor of shallow water, with shafts of light from above.	-
+chladni	1.0	background	WinEx	Sound	-	1.0:b2f1808a68786705	Chladni	Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.	windows,pointer,audio,volume
 circuit	1.2	background	WinEx	Abstract	-	1.2:b929aed8a77ec33a	Circuit	A circuit board of faint traces with signals running along them, busier when the processor is.	cpu
 contours	1.2	background	WinEx	Abstract	-	1.2:13ec64a56ad13226	Contours	The contour lines of a slowly shifting landscape, like a map that is never finished.	pointer
 embers	1.2	background	WinEx	Nature	-	1.2:c35b6b99a6f4f46f	Rising embers	Sparks drifting up through dark smoke, in your accent colour.	pointer

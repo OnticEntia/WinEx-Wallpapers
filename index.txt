@@ -1,6 +1,7 @@
 WinEx module index 1
 bokeh	1.1	WinEx	bokeh.hlsl	module.txt
 caustics	1.1	WinEx	caustics.hlsl	module.txt
+chladni	1.0	WinEx	chladni.hlsl	module.txt
 circuit	1.2	WinEx	circuit.hlsl	module.txt
 contours	1.2	WinEx	contours.hlsl	module.txt
 embers	1.2	WinEx	embers.hlsl	module.txt
