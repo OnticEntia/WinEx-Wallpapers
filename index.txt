@@ -1,21 +1,41 @@
 WinEx module index 1
 bokeh	1.1	WinEx	bokeh.hlsl	module.txt
+#files	bokeh	51944480d4d06176	81d58ab9b814de25
 caustics	1.1	WinEx	caustics.hlsl	module.txt
+#files	caustics	32454b70aef7c41b	33b3652a35306c74
 chladni	1.0	WinEx	chladni.hlsl	module.txt
+#files	chladni	a0980679c0c9bb92	9361cc4bf840575f
 circuit	1.2	WinEx	circuit.hlsl	module.txt
+#files	circuit	996d62993dc86476	4aa672f100637245
 contours	1.2	WinEx	contours.hlsl	module.txt
+#files	contours	87f0f1e0e9cbd20e	3fdc9375286e3577
 embers	1.2	WinEx	embers.hlsl	module.txt
+#files	embers	dde9a11e83917d55	70dd270f219ba296
 facets	1.2	WinEx	facets.hlsl	module.txt
+#files	facets	7bfb1863cdfe4a02	4869f31c70b4c336
 glass	1.2	WinEx	glass.hlsl	module.txt
+#files	glass	11678e7a21b33326	221f832332c29b4f
 hexgrid	1.2	WinEx	hexgrid.hlsl	module.txt
+#files	hexgrid	cc1562e258d3e775	705f6227950e7325
 horizon	1.1	WinEx	horizon.hlsl	module.txt
+#files	horizon	3996353198d34fa1	dfb7e48ff25a9d59
 ink	1.2	WinEx	ink.hlsl	module.txt
+#files	ink	a894bd7b7daf2ea2	462e142186a033df
 orbits	1.2	WinEx	module.txt	orbits.hlsl
+#files	orbits	935dcc1814bad9df	4f543177c4970aab
 pulse	1.0	WinEx	module.txt	pulse.hlsl
+#files	pulse	3614e19b1a65fae2	6e1fa552647b36e7
 rainfall	1.1	WinEx	module.txt	rainfall.hlsl
+#files	rainfall	0b912cb4dc79edca	ff25e283164d457e
 ribbons	1.1	WinEx	module.txt	ribbons.hlsl
+#files	ribbons	1aa8a9db64689fad	4c9429c16d0c3044
 skyline	1.0	WinEx	module.txt	skyline.hlsl
+#files	skyline	27038570c616c081	b5b7b42bf04f3edd
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
+#files	snowfall	50539789c1db4b72	2753c4abb8a3168e
 starfield	1.2	WinEx	module.txt	starfield.hlsl
+#files	starfield	15420a3ebe43e80f	5bc2dda21c946777
 stillwater	1.1	WinEx	module.txt	stillwater.hlsl
+#files	stillwater	3073b0c7bfc50af2	74435b5148613709
 strings	1.0	WinEx	module.txt	strings.hlsl
+#files	strings	ba7d1c4592919cad	db0842bfe5976615
