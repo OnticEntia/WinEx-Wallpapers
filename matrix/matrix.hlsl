@@ -15,79 +15,117 @@ float seg_d(float2 p, float2 a, float2 b)
     return length(pa - ba * h);
 }
 
-// Sleek procedural katakana-inspired vector glyph inside cell uv [0, 1]^2.
+// 24 distinct sleek katakana-inspired & Matrix vector glyphs inside cell uv [0, 1]^2.
 float glyph_alpha(float2 uv, float id, float aa)
 {
-    // Outside sleek inner stroke bounds.
     if (uv.x < 0.10 || uv.x > 0.90 || uv.y < 0.08 || uv.y > 0.92)
         return 0.0;
 
-    float h1 = frac(id * 13.37 + 0.17);
-    float h2 = frac(id * 29.71 + 0.43);
-    float h3 = frac(id * 47.19 + 0.61);
-    float h4 = frac(id * 71.83 + 0.29);
-    float h5 = frac(id * 97.11 + 0.77);
-
+    int k = (int)clamp(floor(frac(id) * 24.0), 0.0, 23.0);
     float d = 1e5;
 
-    // Upper horizontal bar or slight slanted katakana cap.
-    if (h1 > 0.28)
-    {
-        float y0 = lerp(0.18, 0.27, h2);
-        float slant = (h3 - 0.5) * 0.06;
-        d = min(d, seg_d(uv, float2(0.20, y0), float2(0.80, y0 + slant)));
+    if (k == 0) { // ア
+        d = min(d, seg_d(uv, float2(0.20, 0.20), float2(0.82, 0.20)));
+        d = min(d, seg_d(uv, float2(0.82, 0.20), float2(0.64, 0.44)));
+        d = min(d, seg_d(uv, float2(0.52, 0.34), float2(0.28, 0.84)));
+    } else if (k == 1) { // イ
+        d = min(d, seg_d(uv, float2(0.76, 0.16), float2(0.20, 0.54)));
+        d = min(d, seg_d(uv, float2(0.54, 0.34), float2(0.54, 0.84)));
+    } else if (k == 2) { // ウ
+        d = min(d, seg_d(uv, float2(0.50, 0.14), float2(0.50, 0.28)));
+        d = min(d, seg_d(uv, float2(0.22, 0.28), float2(0.78, 0.28)));
+        d = min(d, seg_d(uv, float2(0.22, 0.28), float2(0.22, 0.46)));
+        d = min(d, seg_d(uv, float2(0.78, 0.28), float2(0.36, 0.84)));
+    } else if (k == 3) { // エ
+        d = min(d, seg_d(uv, float2(0.24, 0.20), float2(0.76, 0.20)));
+        d = min(d, seg_d(uv, float2(0.50, 0.20), float2(0.50, 0.80)));
+        d = min(d, seg_d(uv, float2(0.18, 0.80), float2(0.82, 0.80)));
+    } else if (k == 4) { // カ
+        d = min(d, seg_d(uv, float2(0.20, 0.34), float2(0.80, 0.34)));
+        d = min(d, seg_d(uv, float2(0.80, 0.34), float2(0.72, 0.82)));
+        d = min(d, seg_d(uv, float2(0.72, 0.82), float2(0.54, 0.74)));
+        d = min(d, seg_d(uv, float2(0.52, 0.16), float2(0.24, 0.82)));
+    } else if (k == 5) { // キ
+        d = min(d, seg_d(uv, float2(0.22, 0.34), float2(0.78, 0.28)));
+        d = min(d, seg_d(uv, float2(0.18, 0.58), float2(0.82, 0.52)));
+        d = min(d, seg_d(uv, float2(0.46, 0.16), float2(0.56, 0.84)));
+    } else if (k == 6) { // コ
+        d = min(d, seg_d(uv, float2(0.22, 0.24), float2(0.78, 0.24)));
+        d = min(d, seg_d(uv, float2(0.78, 0.24), float2(0.78, 0.76)));
+        d = min(d, seg_d(uv, float2(0.22, 0.76), float2(0.78, 0.76)));
+    } else if (k == 7) { // サ
+        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
+        d = min(d, seg_d(uv, float2(0.34, 0.18), float2(0.34, 0.56)));
+        d = min(d, seg_d(uv, float2(0.66, 0.16), float2(0.56, 0.84)));
+    } else if (k == 8) { // シ
+        d = min(d, seg_d(uv, float2(0.24, 0.22), float2(0.40, 0.32)));
+        d = min(d, seg_d(uv, float2(0.20, 0.44), float2(0.36, 0.54)));
+        d = min(d, seg_d(uv, float2(0.28, 0.82), float2(0.78, 0.34)));
+    } else if (k == 9) { // ス
+        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.78, 0.22)));
+        d = min(d, seg_d(uv, float2(0.78, 0.22), float2(0.22, 0.82)));
+        d = min(d, seg_d(uv, float2(0.54, 0.52), float2(0.80, 0.82)));
+    } else if (k == 10) { // テ
+        d = min(d, seg_d(uv, float2(0.28, 0.20), float2(0.72, 0.20)));
+        d = min(d, seg_d(uv, float2(0.18, 0.44), float2(0.82, 0.44)));
+        d = min(d, seg_d(uv, float2(0.54, 0.44), float2(0.32, 0.84)));
+    } else if (k == 11) { // ト
+        d = min(d, seg_d(uv, float2(0.36, 0.16), float2(0.36, 0.84)));
+        d = min(d, seg_d(uv, float2(0.36, 0.44), float2(0.76, 0.58)));
+    } else if (k == 12) { // ナ
+        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
+        d = min(d, seg_d(uv, float2(0.54, 0.16), float2(0.34, 0.84)));
+    } else if (k == 13) { // ニ
+        d = min(d, seg_d(uv, float2(0.28, 0.34), float2(0.72, 0.34)));
+        d = min(d, seg_d(uv, float2(0.18, 0.70), float2(0.82, 0.70)));
+    } else if (k == 14) { // ハ
+        d = min(d, seg_d(uv, float2(0.40, 0.22), float2(0.20, 0.80)));
+        d = min(d, seg_d(uv, float2(0.60, 0.22), float2(0.80, 0.80)));
+    } else if (k == 15) { // フ
+        d = min(d, seg_d(uv, float2(0.22, 0.24), float2(0.78, 0.24)));
+        d = min(d, seg_d(uv, float2(0.78, 0.24), float2(0.32, 0.82)));
+    } else if (k == 16) { // ホ
+        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
+        d = min(d, seg_d(uv, float2(0.50, 0.16), float2(0.50, 0.84)));
+        d = min(d, seg_d(uv, float2(0.32, 0.54), float2(0.20, 0.76)));
+        d = min(d, seg_d(uv, float2(0.68, 0.54), float2(0.80, 0.76)));
+    } else if (k == 17) { // ラ
+        d = min(d, seg_d(uv, float2(0.28, 0.20), float2(0.72, 0.20)));
+        d = min(d, seg_d(uv, float2(0.20, 0.42), float2(0.78, 0.42)));
+        d = min(d, seg_d(uv, float2(0.78, 0.42), float2(0.32, 0.84)));
+    } else if (k == 18) { // リ
+        d = min(d, seg_d(uv, float2(0.30, 0.20), float2(0.30, 0.58)));
+        d = min(d, seg_d(uv, float2(0.68, 0.16), float2(0.68, 0.58)));
+        d = min(d, seg_d(uv, float2(0.68, 0.58), float2(0.42, 0.84)));
+    } else if (k == 19) { // ロ
+        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.78, 0.22)));
+        d = min(d, seg_d(uv, float2(0.22, 0.78), float2(0.78, 0.78)));
+        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.22, 0.78)));
+        d = min(d, seg_d(uv, float2(0.78, 0.22), float2(0.78, 0.78)));
+    } else if (k == 20) { // ン
+        d = min(d, seg_d(uv, float2(0.24, 0.26), float2(0.40, 0.38)));
+        d = min(d, seg_d(uv, float2(0.26, 0.80), float2(0.80, 0.32)));
+    } else if (k == 21) { // 0 / slashed zero
+        d = min(d, seg_d(uv, float2(0.26, 0.18), float2(0.74, 0.18)));
+        d = min(d, seg_d(uv, float2(0.74, 0.18), float2(0.74, 0.82)));
+        d = min(d, seg_d(uv, float2(0.26, 0.82), float2(0.74, 0.82)));
+        d = min(d, seg_d(uv, float2(0.26, 0.18), float2(0.26, 0.82)));
+        d = min(d, seg_d(uv, float2(0.26, 0.76), float2(0.74, 0.24)));
+    } else if (k == 22) { // 5
+        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.76, 0.18)));
+        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.24, 0.48)));
+        d = min(d, seg_d(uv, float2(0.24, 0.48), float2(0.76, 0.48)));
+        d = min(d, seg_d(uv, float2(0.76, 0.48), float2(0.76, 0.82)));
+        d = min(d, seg_d(uv, float2(0.24, 0.82), float2(0.76, 0.82)));
+    } else { // 2
+        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.76, 0.18)));
+        d = min(d, seg_d(uv, float2(0.76, 0.18), float2(0.76, 0.50)));
+        d = min(d, seg_d(uv, float2(0.24, 0.50), float2(0.76, 0.50)));
+        d = min(d, seg_d(uv, float2(0.24, 0.50), float2(0.24, 0.82)));
+        d = min(d, seg_d(uv, float2(0.24, 0.82), float2(0.76, 0.82)));
     }
 
-    // Mid crossbar (often shortened for authentic asymmetry).
-    if (h2 > 0.46)
-    {
-        float x0 = (h4 > 0.5) ? 0.22 : 0.34;
-        float x1 = (h5 > 0.5) ? 0.78 : 0.66;
-        d = min(d, seg_d(uv, float2(x0, 0.50), float2(x1, 0.50)));
-    }
-
-    // Lower bar / crisp base tick.
-    if (h3 > 0.60)
-    {
-        float y1 = lerp(0.74, 0.82, h1);
-        d = min(d, seg_d(uv, float2(0.24, y1), float2(0.74, y1)));
-    }
-
-    // Vertical stem(s): center, left, right, or twin pillars.
-    if (h4 < 0.26)
-    {
-        d = min(d, seg_d(uv, float2(0.50, 0.18), float2(0.50, 0.82)));
-    }
-    else if (h4 < 0.50)
-    {
-        d = min(d, seg_d(uv, float2(0.27, 0.20), float2(0.27, 0.80)));
-    }
-    else if (h4 < 0.74)
-    {
-        d = min(d, seg_d(uv, float2(0.73, 0.20), float2(0.73, 0.80)));
-    }
-    else
-    {
-        d = min(d, seg_d(uv, float2(0.29, 0.22), float2(0.29, 0.78)));
-        d = min(d, seg_d(uv, float2(0.71, 0.22), float2(0.71, 0.78)));
-    }
-
-    // Diagonal katakana sweep or short angled stroke.
-    if (h5 > 0.36)
-    {
-        if (h5 > 0.68)
-            d = min(d, seg_d(uv, float2(0.72, 0.22), float2(0.26, 0.80)));
-        else
-            d = min(d, seg_d(uv, float2(0.26, 0.32), float2(0.72, 0.72)));
-    }
-
-    // Dakuten-style corner accent dot/tick.
-    if (frac(id * 113.5) > 0.66)
-    {
-        d = min(d, seg_d(uv, float2(0.68, 0.14), float2(0.80, 0.22)));
-    }
-
-    float thick = 0.056;
+    float thick = 0.052;
     return smoothstep(thick + aa, max(thick - aa, 0.0), d);
 }
 
@@ -118,18 +156,16 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
     float col_s2 = hash(float2(col, seed + 5.7));
     float col_s3 = hash(float2(col, seed + 13.1));
 
-    // Strictly monotonic time drives stream motion.
+    // Strictly monotonic time drives stream motion; true positive modulo wraps forever.
     float speed = (3.8 + 7.2 * col_s1) * speed_mult * opt_speed;
-    float period_base = lerp(112.0, 30.0, saturate(dens * 0.5));
+    float period_base = lerp(112.0, 34.0, saturate(dens * 0.5));
     float period = period_base * (0.78 + 0.52 * col_s2);
-    float head = frac((time * speed + col_s3 * 120.0) / period) * period;
-    float trail = head - row;
-    if (trail < 0.0)
-        trail += period;
+    float head = frac((time * speed + col_s3 * 120.0) / max(period, 1.0)) * period;
+    float trail = max(frac((head - row) / max(period, 1.0)) * period, 0.0);
 
-    float len = (10.0 + 18.0 * hash(float2(col, seed + 21.3)))
-              * (0.85 + 0.48 * core_load)
-              * clamp(opt_length, 0.4, 2.5);
+    float len = min((10.0 + 18.0 * hash(float2(col, seed + 21.3)))
+                  * (0.85 + 0.48 * core_load)
+                  * clamp(opt_length, 0.4, 2.5), period * 0.90);
     float head_mask = smoothstep(1.25, 0.0, trail);
     float tail_mask = exp(-trail / max(len * 0.44, 1.0)) * step(trail, len);
 
@@ -139,10 +175,8 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
     {
         float b_period = 58.0 + 34.0 * col_s3;
         float b_speed = (12.0 + 14.0 * col_s2) * speed_mult * opt_speed;
-        float b_head = frac((time * b_speed + col_s1 * 90.0) / b_period) * b_period;
-        float b_trail = b_head - row;
-        if (b_trail < 0.0)
-            b_trail += b_period;
+        float b_head = frac((time * b_speed + col_s1 * 90.0) / max(b_period, 1.0)) * b_period;
+        float b_trail = max(frac((b_head - row) / max(b_period, 1.0)) * b_period, 0.0);
         float b_active = step(1.0 - net_load * 0.65, col_s2);
         burst_mask = b_active * smoothstep(5.5, 0.0, b_trail) * 0.85;
     }
