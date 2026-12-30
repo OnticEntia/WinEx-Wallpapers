@@ -5,6 +5,8 @@ caustics	1.1	WinEx	caustics.hlsl	module.txt
 #files	caustics	32454b70aef7c41b	33b3652a35306c74
 chladni	1.0	WinEx	chladni.hlsl	module.txt
 #files	chladni	a0980679c0c9bb92	9361cc4bf840575f
+chronometer	1.0	WinEx	chronometer.hlsl	module.txt
+#files	chronometer	cf859916b9fc8f25	ec6bc25398eed012
 circuit	1.2	WinEx	circuit.hlsl	module.txt
 #files	circuit	996d62993dc86476	4aa672f100637245
 contours	1.2	WinEx	contours.hlsl	module.txt
