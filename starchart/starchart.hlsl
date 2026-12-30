@@ -145,10 +145,11 @@ float3 star_color(float temp)
     return (temp < 0.45) ? lerp(cool, mid, temp / 0.45) : lerp(mid, warm, (temp - 0.45) / 0.55);
 }
 
-// Fast single-cell background starfield in celestial (ra, dec) coordinates.
-float bg_stars(float2 c_uv, float density, float thresh, float seed, float cpu_load)
+// Fast single-cell isotropic background starfield rendered directly in screen pixels.
+float bg_stars(float2 c_uv, float2 density_xy, float2 cell_px, float thresh,
+               float seed, float cpu_load, float ui_scale)
 {
-    float2 g = c_uv * density;
+    float2 g = c_uv * density_xy;
     float2 cell = floor(g);
     float2 f = frac(g) - 0.5;
     float pick = hash(cell + seed);
@@ -156,9 +157,10 @@ float bg_stars(float2 c_uv, float density, float thresh, float seed, float cpu_l
         return 0.0;
 
     float2 off = (float2(hash(cell + seed + 17.3), hash(cell + seed + 53.1)) - 0.5) * 0.65;
-    float d = length(f - off);
-    float sz = lerp(0.055, 0.11, frac((pick - thresh) * 29.0));
-    float core = exp(-sq(d / sz));
+    float2 d_px = (f - off) * cell_px;
+    float r_px = length(d_px);
+    float r_star = lerp(0.70, 1.35, frac((pick - thresh) * 29.0)) * ui_scale;
+    float core = exp(-sq(r_px / max(r_star, 0.35)));
     float tw_depth = lerp(0.28, 0.68, cpu_load);
     float twinkle = (1.0 - tw_depth * 0.5)
                   + (tw_depth * 0.5) * sin(time * (0.9 + 1.1 * pick) + pick * 47.0);
@@ -376,10 +378,24 @@ float3 effect(float2 uv, float2 px)
         float mw = mw_env * smoothstep(0.24, 0.82, mw_cloud) * (1.0 - mw_rift);
         color += mw_col * mw * (0.62 + 0.36 * net_breeze);
 
-        // Fast background star layers (no neighbor loops).
+        // Fast isotropic circular background star layers (no neighbor loops, zero oval stretch).
+        float2 d1 = float2(128.0, 64.0);
+        float2 d2 = float2(240.0, 120.0);
+        float2 cpx1, cpx2;
+        if (!is_plani)
+        {
+            cpx1 = float2((WX_TAU / d1.x) / max(d_ra_px, 1e-6), (WX_PI / d1.y) / max(d_dec_px, 1e-6));
+            cpx2 = float2((WX_TAU / d2.x) / max(d_ra_px, 1e-6), (WX_PI / d2.y) / max(d_dec_px, 1e-6));
+        }
+        else
+        {
+            float px_rad = PLANI_FOV / max(dial_r * height_px, 1.0);
+            cpx1 = float2((WX_TAU / d1.x) * max(cos_dec, 0.20) / px_rad, (WX_PI / d1.y) / px_rad);
+            cpx2 = float2((WX_TAU / d2.x) * max(cos_dec, 0.20) / px_rad, (WX_PI / d2.y) / px_rad);
+        }
         float2 bg_uv = float2(ra / WX_TAU, dec / WX_PI + 0.5);
-        float b1 = bg_stars(bg_uv, 64.0, 0.915, 2.7, cpu_load);
-        float b2 = bg_stars(bg_uv, 128.0, 0.935, 11.9, cpu_load);
+        float b1 = bg_stars(bg_uv, d1, cpx1, 0.915, 2.7, cpu_load, ui_scale);
+        float b2 = bg_stars(bg_uv, d2, cpx2, 0.935, 11.9, cpu_load, ui_scale);
         float b_tot = b1 * 0.42 + b2 * 0.26 * (1.0 + 0.6 * mw_env);
         float3 b_tint = lerp(float3(0.76, 0.85, 1.0), float3(1.0, 0.94, 0.84), frac(b1 * 3.7));
         color += b_tint * b_tot * lerp(0.55, 0.95, 0.5 + 0.5 * living);

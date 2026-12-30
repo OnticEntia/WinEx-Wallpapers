@@ -96,11 +96,18 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
                     float bass, float treble, float net_load, float chaos,
                     float win_shadow, float aa_px)
 {
-    float2 cell_sz = float2(20.0, 26.0) / (scale * clamp(opt_density, 0.5, 2.0));
+    float glyph_size = clamp(opt_size, 0.5, 2.0);
+    float dens = clamp(opt_density, 0.25, 2.0);
+    float2 cell_sz = float2(20.0, 26.0) * glyph_size / scale;
     float2 gq = q / cell_sz;
     float col = floor(gq.x);
     float row = floor(gq.y);
     float2 cell_uv = frac(gq);
+
+    // Density gate: sparse dramatic rain at 0.25, dense downpour at 2.0.
+    float col_on = step(saturate(0.55 - dens * 0.42), hash(float2(col, seed + 31.9)));
+    if (col_on < 0.5)
+        return float2(0.0, 0.0);
 
     // Map horizontal column to a logical CPU core for live per-column heat.
     float col_x_uv = frac((col + 0.5) * cell_sz.x / max(width_q, 1.0));
@@ -113,13 +120,16 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
 
     // Strictly monotonic time drives stream motion.
     float speed = (3.8 + 7.2 * col_s1) * speed_mult * opt_speed;
-    float period = 44.0 + 38.0 * col_s2;
+    float period_base = lerp(112.0, 30.0, saturate(dens * 0.5));
+    float period = period_base * (0.78 + 0.52 * col_s2);
     float head = frac((time * speed + col_s3 * 120.0) / period) * period;
     float trail = head - row;
     if (trail < 0.0)
         trail += period;
 
-    float len = (10.0 + 18.0 * hash(float2(col, seed + 21.3))) * (0.85 + 0.48 * core_load);
+    float len = (10.0 + 18.0 * hash(float2(col, seed + 21.3)))
+              * (0.85 + 0.48 * core_load)
+              * clamp(opt_length, 0.4, 2.5);
     float head_mask = smoothstep(1.25, 0.0, trail);
     float tail_mask = exp(-trail / max(len * 0.44, 1.0)) * step(trail, len);
 
@@ -144,8 +154,9 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
     if (cell_lum < 0.015)
         return float2(0.0, 0.0);
 
-    // Flip glyphs faster at the leading edge and occasionally spark on treble/chaos.
-    float flip_rate = (trail < 1.3) ? 9.0 : (0.9 + 1.9 * hash(float2(col, row + seed)));
+    // Flip glyphs faster at the leading edge; opt_flip=0 holds symbols steady.
+    float flip_rate = ((trail < 1.3) ? 9.0 : (0.9 + 1.9 * hash(float2(col, row + seed))))
+                    * clamp(opt_flip, 0.0, 2.5);
     float tick = floor(time * flip_rate + hash(float2(col * 1.7, row * 3.1 + seed)) * 37.0);
     float id = hash(float2(col + seed * 13.0, row * 7.3 + tick * 1.9));
 
@@ -185,9 +196,9 @@ float3 effect(float2 uv, float2 px)
     float net_load = saturate(max(sys_down.w > 0.5 ? sys_down.y : 0.0,
                                   sys_up.w > 0.5 ? sys_up.y : 0.0));
     float chaos = clamp(opt_chaos, 0.0, 2.0);
-    float glow_scale = (opt_sound > 0.5)
+    float glow_scale = ((opt_sound > 0.5)
         ? lerp(lerp(0.55, 1.25, vol_level), 0.34, muted)
-        : 1.0;
+        : 1.0) * clamp(opt_glow, 0.3, 2.0);
 
     // Color palettes: 0 green, 1 theme, 2 amber, 3 ice.
     float3 body_col;
@@ -232,23 +243,24 @@ float3 effect(float2 uv, float2 px)
             float wx1 = (w.x + w.z) * unit;
             float wy1 = (w.y + w.w) * unit;
 
-            float h_in = smoothstep(wx0 - 10.0, wx0 + 8.0, q.x)
-                       * smoothstep(wx1 + 10.0, wx1 - 8.0, q.x);
+            // Inset strictly inside Windows 11's invisible DWM frame margin.
+            float h_in = smoothstep(wx0 + 5.0, wx0 + 14.0, q.x)
+                       * smoothstep(wx1 - 5.0, wx1 - 14.0, q.x);
             if (h_in > 0.01)
             {
-                // Sparkling deflected glyphs pooling just above the window top edge.
+                // Tight sparkling splash lip hugging the actual window top edge.
                 float d_top = wy0 - q.y;
-                if (d_top >= -2.0 && d_top <= 16.0)
+                if (d_top >= 0.0 && d_top <= 8.5)
                 {
                     float spark = hash(float2(floor(q.x * 0.25), floor(time * 14.0) + (float)i * 7.1));
-                    float band = exp(-sq((d_top - 3.0) / 5.5)) * (0.45 + 0.55 * spark);
+                    float band = exp(-sq((d_top - 1.5) / 2.8)) * (0.45 + 0.55 * spark);
                     win_splash = max(win_splash, h_in * band);
                 }
                 // Soft shadow/parting veil underneath the window bottom edge.
                 float d_bot = q.y - wy1;
-                if (d_bot >= 0.0 && d_bot <= 130.0)
+                if (d_bot >= 0.0 && d_bot <= 120.0)
                 {
-                    float shade = exp(-d_bot / 62.0) * 0.72;
+                    float shade = exp(-d_bot / 58.0) * 0.72;
                     win_shadow = min(win_shadow, 1.0 - h_in * shade);
                 }
             }
@@ -291,10 +303,11 @@ float3 effect(float2 uv, float2 px)
         color += body_col * fg.x * 0.88 * glow_scale;
     }
 
-    // Crisp leading head flares & soft phosphor glow halo.
+    // Crisp leading head flares & soft phosphor glow halo (splash gated by live streams).
+    float splash_gate = win_splash * saturate(fg.x * 2.5 + 0.15);
     color += head_col * fg.y * 0.72 * glow_scale;
-    color += body_col * (fg.x * 0.18 + win_splash * 0.65) * glow_scale;
-    color += head_col * win_splash * 0.48 * glow_scale;
+    color += body_col * (fg.x * 0.18 + splash_gate * 0.42) * glow_scale;
+    color += head_col * splash_gate * 0.32 * glow_scale;
 
     // Subtle CRT scanlines (normalized softly for previews).
     if (opt_scanlines > 0.5)

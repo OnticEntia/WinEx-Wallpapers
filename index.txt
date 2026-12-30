@@ -5,8 +5,8 @@ caustics	1.1	WinEx	caustics.hlsl	module.txt
 #files	caustics	32454b70aef7c41b	33b3652a35306c74
 chladni	1.0	WinEx	chladni.hlsl	module.txt
 #files	chladni	a0980679c0c9bb92	9361cc4bf840575f
-chronometer	1.0	WinEx	chronometer.hlsl	module.txt
-#files	chronometer	cf859916b9fc8f25	ec6bc25398eed012
+chronometer	1.1	WinEx	chronometer.hlsl	module.txt
+#files	chronometer	60b4d6ef8dd92a8e	181ff591b8ab4623
 circuit	1.2	WinEx	circuit.hlsl	module.txt
 #files	circuit	996d62993dc86476	4aa672f100637245
 contours	1.2	WinEx	contours.hlsl	module.txt
@@ -23,8 +23,8 @@ horizon	1.1	WinEx	horizon.hlsl	module.txt
 #files	horizon	3996353198d34fa1	dfb7e48ff25a9d59
 ink	1.2	WinEx	ink.hlsl	module.txt
 #files	ink	a894bd7b7daf2ea2	462e142186a033df
-matrix	1.0	WinEx	matrix.hlsl	module.txt
-#files	matrix	c93e9f1ace0bbf0d	c4d7007765b2ed40
+matrix	1.1	WinEx	matrix.hlsl	module.txt
+#files	matrix	42b6cfa2f9663496	629e75539180abc3
 orbits	1.2	WinEx	module.txt	orbits.hlsl
 #files	orbits	935dcc1814bad9df	4f543177c4970aab
 pulse	1.0	WinEx	module.txt	pulse.hlsl
@@ -37,8 +37,8 @@ skyline	1.0	WinEx	module.txt	skyline.hlsl
 #files	skyline	27038570c616c081	b5b7b42bf04f3edd
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 #files	snowfall	50539789c1db4b72	2753c4abb8a3168e
-starchart	1.0	WinEx	module.txt	starchart.hlsl
-#files	starchart	b4627369aad4f9f2	b850cd2ece5f62e9
+starchart	1.1	WinEx	module.txt	starchart.hlsl
+#files	starchart	845b2180bccc848a	febe9db766e2af84
 starfield	1.2	WinEx	module.txt	starfield.hlsl
 #files	starfield	15420a3ebe43e80f	5bc2dda21c946777
 stillwater	1.2	WinEx	module.txt	stillwater.hlsl

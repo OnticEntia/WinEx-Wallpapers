@@ -2,7 +2,7 @@ format=27
 name=Chronometer
 kind=background
 author=WinEx
-version=1.0
+version=1.1
 description=An architectural desktop instrument surface: precision clock, live audio and volume arcs, per-core CPU ring, GPU, memory, disk and network meters with rolling history graphs. No boxes.
 category=Abstract
 entry=chronometer.hlsl
@@ -24,6 +24,7 @@ history=mem,180
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
 option=layout,choice,Layout,auto,auto|twin|single
+option=clock24,choice,Clock,24-hour,24-hour|12-hour
 option=numbers,toggle,Digital readouts,on
 option=graphs,toggle,Rolling history curves,on
 option=sound,toggle,Audio corona,on
