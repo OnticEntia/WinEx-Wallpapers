@@ -1,6 +1,6 @@
 WinEx module index 1
-atmosphere	1.0	WinEx	atmosphere.hlsl	module.txt
-#files	atmosphere	7064fe37b22367e1	e56364bad92aec38
+atmosphere	1.1	WinEx	atmosphere.hlsl	module.txt
+#files	atmosphere	7064fe37b22367e1	f09615eabbcc0650
 bokeh	1.1	WinEx	bokeh.hlsl	module.txt
 #files	bokeh	51944480d4d06176	81d58ab9b814de25
 caustics	1.1	WinEx	caustics.hlsl	module.txt

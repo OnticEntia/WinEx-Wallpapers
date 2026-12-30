@@ -1,5 +1,5 @@
 WinEx module catalog 1
-atmosphere	1.0	background	WinEx	Nature	online	1.0:d7e54d196bab2f52	Atmosphere	A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.	-
+atmosphere	1.1	background	WinEx	Nature	online	1.1:d7e54d196bab2f52	Atmosphere	A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.	-
 bokeh	1.1	background	WinEx	Nature	-	1.1:245643cf4218fa95	Bokeh	Soft out-of-focus lights of several sizes drifting in the dark.	-
 caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight rippling on the floor of shallow water, with shafts of light from above.	-
 chladni	1.0	background	WinEx	Sound	-	1.0:b2f1808a68786705	Chladni	Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.	windows,pointer,audio,volume

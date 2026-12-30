@@ -2,7 +2,7 @@ format=28
 name=Atmosphere
 kind=background
 author=WinEx
-version=1.0
+version=1.1
 description=A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.
 category=Nature
 entry=atmosphere.hlsl
@@ -13,7 +13,7 @@ option=units,choice,Temperature,celsius,celsius|fahrenheit
 option=sky,choice,Try a sky,live,live|clear|fog|rain|snow|storm
 option=position,choice,Readout position,left,left|centre|right|off
 option=temp_mood,toggle,Temperature shifts colours,on
-option=clock,toggle,Show clock,on
+option=clock,choice,Clock,24-hour,24-hour|12-hour|off
 
 # Going online. Nothing is asked until the user allows this module, and
 # then only of these two sites.
@@ -35,16 +35,19 @@ map=condition,code,0:Clear|1:Mostly clear|2:Partly cloudy|3:Overcast|45:Fog|48:F
 text=25%,15%,104,center,light,white?position=left,{net:temp}°
 text=25%,28%,22,center,semibold,highlight?position=left,{net:condition}{net:status}
 text=25%,33%,14,center,regular,dim?position=left,{net:town} · Feels {net:feels}°
-text=25%,37.5%,16,center,light,dim?position=left&clock,{hh}:{mm}
+text=25%,37.5%,16,center,light,dim?position=left&clock=24-hour,{hh}:{mm}
+text=25%,37.5%,16,center,light,dim?position=left&clock=12-hour,{h}:{mm} {ampm}
 
 text=50%,15%,104,center,light,white?position=centre,{net:temp}°
 text=50%,28%,22,center,semibold,highlight?position=centre,{net:condition}{net:status}
 text=50%,33%,14,center,regular,dim?position=centre,{net:town} · Feels {net:feels}°
-text=50%,37.5%,16,center,light,dim?position=centre&clock,{hh}:{mm}
+text=50%,37.5%,16,center,light,dim?position=centre&clock=24-hour,{hh}:{mm}
+text=50%,37.5%,16,center,light,dim?position=centre&clock=12-hour,{h}:{mm} {ampm}
 
 text=75%,15%,104,center,light,white?position=right,{net:temp}°
 text=75%,28%,22,center,semibold,highlight?position=right,{net:condition}{net:status}
 text=75%,33%,14,center,regular,dim?position=right,{net:town} · Feels {net:feels}°
-text=75%,37.5%,16,center,light,dim?position=right&clock,{hh}:{mm}
+text=75%,37.5%,16,center,light,dim?position=right&clock=24-hour,{hh}:{mm}
+text=75%,37.5%,16,center,light,dim?position=right&clock=12-hour,{h}:{mm} {ampm}
 
 text=98%,96%,10,right,regular,dim,Weather data by Open-Meteo.com
