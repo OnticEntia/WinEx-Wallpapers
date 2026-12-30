@@ -1,0 +1,24 @@
+format=27
+name=Matrix
+kind=background
+author=WinEx
+version=1.0
+description=Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.
+category=Abstract
+entry=matrix.hlsl
+reads=audio,cpu,network,windows,volume
+cores=62,18,44,9,81,27,35,12,55,21,68,14,40,19,73,31
+reading=down,network.down,,1.8
+reading=up,network.up,,0.4
+reading=vol,volume.level,,55
+reading=muted,volume.muted,,no
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=palette,choice,Colour,green,green|theme|amber|ice
+option=density,slider,Columns,1,0.5,2
+option=speed,slider,Speed,1,0.3,2.5
+option=depth,toggle,3D depth layers,on
+option=windows,toggle,Rain hits open windows,on
+option=chaos,slider,Glitch & chaos,0.35,0,2
+option=sound,toggle,Sound & mute reaction,on
+option=scanlines,toggle,CRT scanlines,on

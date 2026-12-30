@@ -21,6 +21,8 @@ horizon	1.1	WinEx	horizon.hlsl	module.txt
 #files	horizon	3996353198d34fa1	dfb7e48ff25a9d59
 ink	1.2	WinEx	ink.hlsl	module.txt
 #files	ink	a894bd7b7daf2ea2	462e142186a033df
+matrix	1.0	WinEx	matrix.hlsl	module.txt
+#files	matrix	c93e9f1ace0bbf0d	c4d7007765b2ed40
 orbits	1.2	WinEx	module.txt	orbits.hlsl
 #files	orbits	935dcc1814bad9df	4f543177c4970aab
 pulse	1.0	WinEx	module.txt	pulse.hlsl
