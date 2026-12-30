@@ -1,29 +1,29 @@
 WinEx module catalog 1
-atmosphere	1.1	background	WinEx	Nature	online	1.1:d7e54d196bab2f52	Atmosphere	A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.	-
-aurora-sky	1.0	background	WinEx	Nature	-	1.0:6b8f4e363b51b78d	Aurora	Slow aurora ribbons drifting across a dark polar sky.	-
-bokeh	1.1	background	WinEx	Nature	-	1.1:245643cf4218fa95	Bokeh	Soft out-of-focus lights of several sizes drifting in the dark.	-
-brushfire	1.0	background	WinEx	Abstract	-	1.0:94bf80f1e547f0e1	Ember	Black field with sweeping brush strokes in your accent colour, hot cores and drifting sparks.	pointer
-caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight rippling on the floor of shallow water, with shafts of light from above.	-
-chladni	1.0	background	WinEx	Sound	-	1.0:b2f1808a68786705	Chladni	Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.	windows,pointer,audio,volume
-chronometer	1.2	background	WinEx	Abstract	-	1.2:facd89bbdff6405f	Chronometer	An architectural desktop instrument surface: precision clock, live audio and volume arcs, per-core CPU ring, GPU, memory, disk and network meters with rolling history graphs. No boxes.	cpu,memory,network,disk,gpu,audio,volume
-circuit	1.2	background	WinEx	Abstract	-	1.2:b929aed8a77ec33a	Circuit	A circuit board of faint traces with signals running along them, busier when the processor is.	cpu
-contours	1.2	background	WinEx	Abstract	-	1.2:13ec64a56ad13226	Contours	The contour lines of a slowly shifting landscape, like a map that is never finished.	pointer
-embers	1.2	background	WinEx	Nature	-	1.2:c35b6b99a6f4f46f	Rising embers	Sparks drifting up through dark smoke, in your accent colour.	pointer
-facets	1.2	background	WinEx	Abstract	-	1.2:b84b6729b1e4903d	Facets	A sheet of triangular facets catching a slow light, like cut stone.	pointer
-glass	1.2	background	WinEx	Abstract	-	1.2:1e745bfcae952fb8	Stained glass	Leaded panes of dim coloured glass with a light moving behind them.	pointer
-hexgrid	1.2	background	WinEx	Abstract	-	1.2:6fc21ee5880b643f	Breathing hexagons	A honeycomb whose cells light and fade in slow waves, brighter near the pointer.	pointer
-horizon	1.1	background	WinEx	Nature	-	1.1:f2eab8520022c91a	Low sun	A banded sun setting behind dark hills over rippling water, under faint scanlines.	-
-horizon-grid	1.0	background	WinEx	Retro	-	1.0:0be141a94514cb29	Grid	A glowing perspective grid floor running to the horizon in your accent colour.	-
-ink	1.2	background	WinEx	Nature	-	1.2:0cefc2dd7def01ed	Ink in water	Ink curling through still water; the pointer stirs it.	pointer
-matrix	1.3	background	WinEx	Abstract	-	1.3:538767416bcbb31d	Matrix	Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.	cpu,windows,network,audio,volume
-nebula-cloud	1.0	background	WinEx	Space	-	1.0:dc45ecedbbf6138d	Nebula	Slow clouds of glowing gas in your accent colour over a field of twinkling stars.	-
-orbits	1.2	background	WinEx	Abstract	-	1.2:0f5c5e9356c637d2	Orbits	A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.	-
-pulse	1.0	background	WinEx	Sound	-	1.0:4407f8f04e958eed	Pulse	Faint rings around a soft light that swell with the bass and glint with the treble. Still when nothing plays.	audio
-rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.	-
-ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide translucent ribbons that drift and twist slowly across the dark.	-
-skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio
-snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-
-starchart	1.3	background	WinEx	Nature	online	1.3:b86f12e7edd66a75	Star chart	A live celestial star chart for your place, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.	cpu,network,audio
-starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-
-stillwater	1.4	background	WinEx	Nature	-	1.4:908ec264d6b664d0	Stillwater	A panoramic mountain lake across a 24-hour sky: sun and true moon phases arc over the ridges, water ripples with sound, stars stir with CPU, mist with network, and the lantern with GPU.	cpu,windows,pointer,network,gpu,audio
-strings	1.0	background	WinEx	Sound	-	1.0:6f9883fefc0b3942	Strings	Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.	audio
+atmosphere	1.1	background	WinEx	Nature	online	1.1:d7e54d196bab2f52	Atmosphere	A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.	-	-	1798600761
+aurora-sky	1.0	background	WinEx	Nature	-	1.0:6b8f4e363b51b78d	Aurora	Slow aurora ribbons drifting across a dark polar sky.	-	-	1798633378
+bokeh	1.1	background	WinEx	Nature	-	1.1:245643cf4218fa95	Bokeh	Soft out-of-focus lights of several sizes drifting in the dark.	-	-	1798313564
+brushfire	1.0	background	WinEx	Abstract	-	1.0:94bf80f1e547f0e1	Ember	Black field with sweeping brush strokes in your accent colour, hot cores and drifting sparks.	pointer	-	1798633378
+caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight rippling on the floor of shallow water, with shafts of light from above.	-	-	1798313564
+chladni	1.0	background	WinEx	Sound	-	1.0:b2f1808a68786705	Chladni	Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.	windows,pointer,audio,volume	-	1798588202
+chronometer	1.2	background	WinEx	Abstract	-	1.2:facd89bbdff6405f	Chronometer	An architectural desktop instrument surface: precision clock, live audio and volume arcs, per-core CPU ring, GPU, memory, disk and network meters with rolling history graphs. No boxes.	cpu,memory,network,disk,gpu,audio,volume	-	1798598694
+circuit	1.2	background	WinEx	Abstract	-	1.2:b929aed8a77ec33a	Circuit	A circuit board of faint traces with signals running along them, busier when the processor is.	cpu	-	1798515459
+contours	1.2	background	WinEx	Abstract	-	1.2:13ec64a56ad13226	Contours	The contour lines of a slowly shifting landscape, like a map that is never finished.	pointer	-	1798515461
+embers	1.2	background	WinEx	Nature	-	1.2:c35b6b99a6f4f46f	Rising embers	Sparks drifting up through dark smoke, in your accent colour.	pointer	-	1798515463
+facets	1.2	background	WinEx	Abstract	-	1.2:b84b6729b1e4903d	Facets	A sheet of triangular facets catching a slow light, like cut stone.	pointer	-	1798515465
+glass	1.2	background	WinEx	Abstract	-	1.2:1e745bfcae952fb8	Stained glass	Leaded panes of dim coloured glass with a light moving behind them.	pointer	-	1798515467
+hexgrid	1.2	background	WinEx	Abstract	-	1.2:6fc21ee5880b643f	Breathing hexagons	A honeycomb whose cells light and fade in slow waves, brighter near the pointer.	pointer	-	1798515469
+horizon	1.1	background	WinEx	Nature	-	1.1:f2eab8520022c91a	Low sun	A banded sun setting behind dark hills over rippling water, under faint scanlines.	-	-	1798313564
+horizon-grid	1.0	background	WinEx	Retro	-	1.0:0be141a94514cb29	Grid	A glowing perspective grid floor running to the horizon in your accent colour.	-	-	1798633378
+ink	1.2	background	WinEx	Nature	-	1.2:0cefc2dd7def01ed	Ink in water	Ink curling through still water; the pointer stirs it.	pointer	-	1798515471
+matrix	1.3	background	WinEx	Abstract	-	1.3:538767416bcbb31d	Matrix	Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.	cpu,windows,network,audio,volume	-	1798595694
+nebula-cloud	1.0	background	WinEx	Space	-	1.0:dc45ecedbbf6138d	Nebula	Slow clouds of glowing gas in your accent colour over a field of twinkling stars.	-	-	1798633378
+orbits	1.2	background	WinEx	Abstract	-	1.2:0f5c5e9356c637d2	Orbits	A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.	-	-	1798313564
+pulse	1.0	background	WinEx	Sound	-	1.0:4407f8f04e958eed	Pulse	Faint rings around a soft light that swell with the bass and glint with the treble. Still when nothing plays.	audio	-	1798518638
+rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.	-	-	1798313564
+ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide translucent ribbons that drift and twist slowly across the dark.	-	-	1798313564
+skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio	-	1798518638
+snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-	-	1798313564
+starchart	1.3	background	WinEx	Nature	online	1.3:b86f12e7edd66a75	Star chart	A live celestial star chart for your place, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.	cpu,network,audio	-	1798600906
+starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-	-	1798313564
+stillwater	1.4	background	WinEx	Nature	-	1.4:908ec264d6b664d0	Stillwater	A panoramic mountain lake across a 24-hour sky: sun and true moon phases arc over the ridges, water ripples with sound, stars stir with CPU, mist with network, and the lantern with GPU.	cpu,windows,pointer,network,gpu,audio	-	1798631688
+strings	1.0	background	WinEx	Sound	-	1.0:6f9883fefc0b3942	Strings	Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.	audio	-	1798518639
