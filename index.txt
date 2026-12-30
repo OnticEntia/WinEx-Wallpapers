@@ -35,7 +35,7 @@ snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 #files	snowfall	50539789c1db4b72	2753c4abb8a3168e
 starfield	1.2	WinEx	module.txt	starfield.hlsl
 #files	starfield	15420a3ebe43e80f	5bc2dda21c946777
-stillwater	1.1	WinEx	module.txt	stillwater.hlsl
-#files	stillwater	3073b0c7bfc50af2	74435b5148613709
+stillwater	1.2	WinEx	module.txt	stillwater.hlsl
+#files	stillwater	5874766471e09367	b2becdf906fafc95
 strings	1.0	WinEx	module.txt	strings.hlsl
 #files	strings	ba7d1c4592919cad	db0842bfe5976615

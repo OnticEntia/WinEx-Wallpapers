@@ -1,18 +1,21 @@
-format=18
+format=19
 name=Stillwater
 kind=background
 author=WinEx
-version=1.1
-description=A panoramic night mountain lake with moonlit ripples, drifting mist, fireflies, starlight and a glowing pier lantern. The pointer ripples the water, and open windows shimmer softly on the lake.
+version=1.2
+description=A panoramic mountain lake alive with your machine: sky follows the clock, water ripples with sound, stars and fireflies stir with CPU, mist with network, and the pier lantern with GPU.
 category=Nature
 entry=stillwater.hlsl
-reads=pointer,windows
+reads=audio,cpu,gpu,network,windows,pointer
+reading=gpu,gpu.load,,18
+reading=down,network.down,,1.2
+reading=up,network.up,,0.4
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
-option=water,slider,Water motion,1,0,2
-option=mist,slider,Mist,0.7,0,1.5
-option=fireflies,toggle,Fireflies,on
-option=ripples,toggle,Pointer ripples the water,on
+option=clock,toggle,Sky follows the clock,on
+option=sound,toggle,Sound ripples the water,on
+option=living,slider,System reactivity,1,0,2
+option=mist,slider,Mist,0.75,0,1.5
 option=windows,toggle,Windows reflect in the lake,on
-option=clock,toggle,Follow the time of day,on
+option=ripples,toggle,Pointer ripples the water,off
 option=tint,slider,Theme tint,0.3,0,1
