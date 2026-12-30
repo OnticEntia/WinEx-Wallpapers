@@ -1,18 +1,27 @@
-// Stillwater: a quiet mountain lake at night brought gently to life. The
-// water surface ripples with perspective-foreshortened waves, the pier
-// lantern flickers warmly and shimmers down into the lake, mist drifts
-// across the shoreline, sparse stars twinkle in the dark upper sky, and
-// a few fireflies wander near the pine banks. The pointer subtly shifts
-// the view and sends concentric ripples across the water when hovering
-// over the lake.
+// Stillwater: a panoramic mountain lake at night drawn entirely by the
+// shader so it stays razor-sharp at any resolution, from a single 16:9
+// screen up to a dual-4K 32:9 span. Landmarks sit cleanly off the center
+// seam: a crescent moon hangs over the left ridges, a quiet mountain valley
+// opens across the middle, and a wooden pier with a warm amber lantern
+// reaches out from the right pine bank. Everything mirrors smoothly across
+// perspective-foreshortened lake ripples.
 //
-// `reads=pointer` in module.txt gives the shader the pointer position.
-// When the pointer is off the desktop or disabled, the scene stays calm.
+// `reads=pointer,windows` in module.txt lets the pointer send concentric
+// ripples across the water and lets open windows shimmer softly on the
+// lake. When nothing is hovered or open, the scene stays serene and still.
 
-static const float HORIZON_Y = 0.629;
-static const float2 LANTERN_UV = float2(0.6630, 0.6148);
+static const float HORIZON_Y = 0.62;
 
-float star_layer(float2 p, float density, float threshold, float seed)
+float mountain_ridge(float x, float aspect, float base, float amp, float freq, float seed)
+{
+    float v = noise(float2(x * freq + seed, seed * 0.7)) * 0.58
+            + noise(float2(x * freq * 2.15 + seed * 1.9, seed + 4.3)) * 0.29
+            + noise(float2(x * freq * 4.6 + seed * 3.1, seed + 11.7)) * 0.13;
+    float valley = lerp(0.32, 1.0, smoothstep(0.08, aspect * 0.42, abs(x)));
+    return base - v * amp * valley;
+}
+
+float star_layer(float2 p, float density, float threshold, float seed, float aa)
 {
     float2 g = p * density;
     float2 cell = floor(g);
@@ -21,170 +30,353 @@ float star_layer(float2 p, float density, float threshold, float seed)
     if (pick < threshold)
         return 0.0;
 
-    float2 offset = (float2(hash(cell + seed + 13.7), hash(cell + seed + 41.3)) - 0.5) * 0.65;
+    float2 offset = (float2(hash(cell + seed + 13.7), hash(cell + seed + 41.3)) - 0.5) * 0.68;
     float d = length(f - offset);
-    float size = lerp(0.048, 0.095, frac((pick - threshold) * 19.3));
-    float core = exp(-sq(d / size));
-    float twinkle = 0.45 + 0.55 * sin(time * (0.7 + 1.1 * pick) + pick * 37.0);
-    return core * twinkle * lerp(0.45, 1.0, frac(pick * 73.1));
+    float min_sz = max(aa * density * 0.95, 0.042);
+    float sz = max(lerp(0.042, 0.082, frac((pick - threshold) * 23.7)), min_sz);
+    float core = exp(-sq(d / sz));
+    float twinkle = 0.45 + 0.55 * sin(time * (0.75 + 1.05 * pick) + pick * 41.0);
+    return core * twinkle * lerp(0.55, 1.0, frac(pick * 71.3));
 }
 
-float firefly_layer(float2 at, float img_aspect)
+// A row of anti-aliased tiered conifers standing on y = `ground`.
+// `open_center` fades trees down near x = 0 so the valley opens cleanly.
+float pine_row(float2 pt, float count, float max_h, float ground, float seed,
+               float aspect, float lantern_x, float skip_pier, float edge_weight, float aa)
 {
-    float2 g = float2(at.x * img_aspect * 10.0, at.y * 10.0);
-    float2 cell = floor(g);
-    float2 f = frac(g);
-    float sum = 0.0;
+    float g = pt.x * count;
+    float tree = floor(g);
+    float pick = hash(float2(tree, seed));
+    float center_x = (tree + 0.5) / count;
 
-    for (int oy = -1; oy <= 1; oy++)
+    // Gentle valley clearing across the center seam.
+    float valley = smoothstep(aspect * 0.08, aspect * 0.24, abs(center_x));
+    float outer = lerp(1.0, smoothstep(aspect * 0.26, aspect * 0.46, abs(center_x)), edge_weight);
+    float pier_clear = lerp(1.0, smoothstep(0.07, 0.17, abs(center_x - (lantern_x - 0.04))), skip_pier);
+    float h_scale = valley * outer * pier_clear;
+    if (h_scale < 0.06)
+        return 0.0;
+
+    float across = abs(frac(g) - 0.5 - (hash(float2(tree, seed + 4.1)) - 0.5) * 0.28);
+    float h = max_h * (0.48 + 0.52 * pick) * h_scale;
+    float up = (ground - pt.y) / max(h, 1e-4);
+    if (up > 1.0)
+        return 0.0;
+    if (up < 0.0)
+        return 1.0;
+
+    // Tiered pine boughs widening downward and stepping back cleanly.
+    float tier = frac(up * (5.0 + 3.0 * pick));
+    float reach = (1.0 - up) * (0.42 - 0.19 * tier) + 0.015;
+    float aa_x = max(aa * count * 1.15, 0.008);
+    return smoothstep(reach + aa_x, reach - aa_x, across);
+}
+
+float3 render_above(float2 q, float aspect, float2 moon_p, float pier_x, float2 lantern_p,
+                    float flicker, float night, float twilight, float day_lift,
+                    float is_refl, float aa)
+{
+    float sky_t = saturate(q.y / HORIZON_Y);
+
+    // Rich twilight sky grading smoothly from deep indigo zenith to slate horizon.
+    float3 zenith = float3(0.012, 0.017, 0.032);
+    float3 horizon_col = lerp(float3(0.095, 0.132, 0.195), accent * 0.48 + 0.05, opt_tint * 0.40);
+    float3 col = lerp(zenith, horizon_col, pow(sky_t, 1.50));
+
+    // Gentle atmospheric band near the horizon and optional time-of-day mood.
+    float gap_x = exp(-sq(q.x / max(aspect * 0.36, 0.3)));
+    col += float3(0.042, 0.058, 0.088) * exp(-sq((q.y - HORIZON_Y) / 0.14)) * (0.50 + 0.50 * gap_x);
+
+    if (opt_clock > 0.5)
     {
-        for (int ox = -1; ox <= 1; ox++)
-        {
-            float2 c = cell + float2((float)ox, (float)oy);
-            float seed = hash(c + 91.7);
-            if (seed < 0.72)
-                continue;
-
-            float2 center_uv = (c + 0.5) / float2(img_aspect * 10.0, 10.0);
-            // Keep fireflies near the treeline & waterline, favoring the left/right pine banks.
-            float band_y = exp(-sq((center_uv.y - (HORIZON_Y - 0.06)) / 0.11));
-            if (center_uv.y < HORIZON_Y - 0.22 || center_uv.y > HORIZON_Y + 0.09)
-                continue;
-            float bank = 0.35 + 0.65 * smoothstep(0.14, 0.42, abs(center_uv.x - 0.5));
-
-            float2 drift = float2(
-                sin(time * (0.28 + 0.18 * seed) + seed * 19.0),
-                cos(time * (0.24 + 0.14 * seed) + seed * 31.0)
-            ) * 0.26;
-            float2 pos = float2((float)ox, (float)oy) + 0.5 + drift - f;
-            float d = length(pos);
-            float pulse = pow(saturate(0.5 + 0.5 * sin(time * (0.9 + 0.9 * seed) + seed * 53.0)), 3.0);
-            float glow = exp(-d * d * 180.0) * 0.75 + exp(-d * d * 28.0) * 0.22;
-            sum += glow * pulse * band_y * bank;
-        }
+        float dusk_band = twilight * exp(-sq((q.y - (HORIZON_Y - 0.035)) / 0.11)) * (0.35 + 0.65 * gap_x);
+        col += float3(0.18, 0.085, 0.045) * dusk_band;
+        col *= lerp(1.0, 1.18, day_lift);
+        col *= lerp(1.0, 0.94, night);
     }
-    return sum;
+
+    // Soft moon halo in sky space (also reflects beautifully in the lake).
+    float d_moon = length(q - moon_p);
+    float3 moon_tint = lerp(float3(0.84, 0.90, 1.0), highlight, 0.18);
+    col += moon_tint * (exp(-d_moon * 6.5) * 0.16 + exp(-d_moon * 2.2) * 0.065);
+
+    // Drifting thin night clouds, softly lit where they pass near the moon.
+    float cloud_mask = smoothstep(0.04, 0.22, q.y) * smoothstep(HORIZON_Y - 0.03, HORIZON_Y - 0.26, q.y);
+    float cloud_v = 0.0;
+    if (cloud_mask > 0.01)
+    {
+        cloud_v = fbm(float2(q.x * 1.1 - time * 0.007, q.y * 3.3 + 1.4));
+        float cloud = smoothstep(0.42, 0.80, cloud_v) * cloud_mask;
+        float moon_lit = exp(-d_moon * 2.6);
+        float3 cloud_col = lerp(float3(0.045, 0.060, 0.090), moon_tint * 0.34, 0.25 + 0.75 * moon_lit);
+        col = lerp(col, col + cloud_col * 0.42, cloud * (is_refl > 0.5 ? 0.55 : 0.72));
+    }
+
+    // Crisp twinkling stars above the horizon, softened by clouds and moon glare.
+    float star_sky = smoothstep(HORIZON_Y - 0.05, HORIZON_Y - 0.22, q.y)
+                   * smoothstep(0.78, 0.42, cloud_v)
+                   * smoothstep(0.05, 0.14, d_moon);
+    if (star_sky > 0.01)
+    {
+        float stars = star_layer(q, 38.0, 0.955, 3.7, aa) * 1.05
+                    + star_layer(q, 72.0, 0.966, 19.3, aa) * 0.85;
+        float star_vis = (opt_clock > 0.5) ? lerp(0.28, 1.0, saturate(night + 0.42)) : 1.0;
+        col += lerp(float3(0.88, 0.93, 1.0), highlight, 0.20)
+             * stars * star_sky * star_vis * (is_refl > 0.5 ? 0.48 : 1.05);
+    }
+
+    // Crisp crescent moon with faint earthshine (without darkening the halo behind it).
+    float r_m = 0.044;
+    if (d_moon < r_m + 0.025)
+    {
+        float disc = smoothstep(r_m + aa, r_m - aa, d_moon);
+        float shadow = smoothstep(r_m * 0.88 + aa, r_m * 0.88 - aa,
+                                  length(q - (moon_p + float2(0.017, -0.010))));
+        float crescent = disc * (1.0 - shadow);
+        float earthshine = disc * shadow;
+        float3 moon_face = lerp(float3(0.92, 0.95, 1.0), highlight, 0.16);
+        col += moon_tint * 0.028 * earthshine;
+        col = lerp(col, moon_face, crescent);
+    }
+
+    // Three layered misty panoramic mountain ranges opening at the center valley.
+    float far_y = mountain_ridge(q.x, aspect, HORIZON_Y - 0.015, 0.22, 1.65, 2.3);
+    float far_mask = smoothstep(far_y - aa, far_y + aa, q.y);
+    float far_haze = exp(-max(q.y - far_y, 0.0) * 14.0);
+    float3 far_col = lerp(float3(0.042, 0.056, 0.084), float3(0.026, 0.036, 0.056), saturate((q.y - far_y) * 6.0));
+    far_col += lerp(float3(0.020, 0.030, 0.048), accent * 0.14, opt_tint * 0.5) * far_haze * 0.45;
+    col = lerp(col, far_col, far_mask);
+
+    float mid_y = mountain_ridge(q.x, aspect, HORIZON_Y - 0.004, 0.165, 2.35, 9.7);
+    float mid_mask = smoothstep(mid_y - aa, mid_y + aa, q.y);
+    float mid_haze = exp(-max(HORIZON_Y - q.y, 0.0) * 18.0);
+    float3 mid_col = lerp(float3(0.018, 0.026, 0.042), float3(0.036, 0.048, 0.072), mid_haze * 0.55);
+    col = lerp(col, mid_col, mid_mask);
+
+    // Dip the near ridge slightly around the pier tip so the amber lantern stands out cleanly.
+    float near_y = mountain_ridge(q.x, aspect, HORIZON_Y + 0.003, 0.105, 3.1, 17.4);
+    float pier_dip = exp(-sq((q.x - (lantern_p.x - 0.03)) / 0.16));
+    near_y = lerp(near_y, HORIZON_Y - 0.006, pier_dip * 0.68);
+    float near_mask = smoothstep(near_y - aa, near_y + aa, q.y);
+    float3 near_col = float3(0.010, 0.015, 0.024);
+    col = lerp(col, near_col, near_mask);
+
+    // Layered spruce/pine treeline framing both shores while leaving the center valley clear.
+    float mid_trees = pine_row(q, 17.5, 0.13, HORIZON_Y + 0.004, 4.7, aspect, lantern_p.x, 1.0, 0.0, aa);
+    col = lerp(col, float3(0.012, 0.018, 0.029), mid_trees * 0.92);
+
+    float near_trees = pine_row(q + float2(0.29, 0.0), 10.0, 0.25, HORIZON_Y + 0.006, 13.1, aspect, lantern_p.x + 0.29, 1.0, 0.72, aa);
+    col = lerp(col, float3(0.006, 0.009, 0.015), near_trees);
+
+    // Subtle mist pocket right behind the pier so its deck and pilings read clearly.
+    float pier_haze = exp(-sq((q.x - (pier_x - 0.01)) / 0.15)) * exp(-sq((q.y - (HORIZON_Y - 0.014)) / 0.036));
+    col += float3(0.048, 0.062, 0.090) * pier_haze * (1.0 - near_trees * 0.7);
+
+    // Wooden pier reaching out from the right pine bank + warm amber lantern.
+    float px_rel = q.x - pier_x;
+    float deck_x = smoothstep(-0.068 - aa, -0.068 + aa, px_rel)
+                 * smoothstep(0.095 + aa, 0.095 - aa, px_rel);
+    float deck_y = smoothstep(HORIZON_Y - 0.013 - aa, HORIZON_Y - 0.013 + aa, q.y)
+                 * smoothstep(HORIZON_Y - 0.006 + aa, HORIZON_Y - 0.006 - aa, q.y);
+    float pier = deck_x * deck_y;
+
+    // 5 vertical wooden pilings along the pier.
+    float post_band = smoothstep(HORIZON_Y - 0.015 - aa, HORIZON_Y - 0.015 + aa, q.y)
+                    * smoothstep(HORIZON_Y + 0.001 + aa, HORIZON_Y + 0.001 - aa, q.y);
+    float p_idx = clamp(round((px_rel + 0.058) / 0.034), 0.0, 4.0);
+    float p_pos = -0.058 + p_idx * 0.034;
+    float piling = smoothstep(0.0032 + aa, 0.0032 - aa, abs(px_rel - p_pos)) * post_band;
+    pier = max(pier, piling);
+
+    // Slender lantern post at the lakeward end of the pier.
+    float lpost_x = smoothstep(0.0022 + aa, 0.0022 - aa, abs(q.x - lantern_p.x));
+    float lpost_y = smoothstep(lantern_p.y - 0.004 - aa, lantern_p.y - 0.004 + aa, q.y)
+                  * smoothstep(HORIZON_Y - 0.008 + aa, HORIZON_Y - 0.008 - aa, q.y);
+    float lcap = smoothstep(0.0065 + aa, 0.0065 - aa, abs(q.x - lantern_p.x))
+               * smoothstep(0.0022 + aa, 0.0022 - aa, abs(q.y - (lantern_p.y - 0.005)));
+    pier = max(pier, max(lpost_x * lpost_y, lcap));
+
+    float3 wood = float3(0.009, 0.008, 0.009);
+    // Warm amber rim light falling across the deck top near the lantern.
+    float deck_rim = exp(-abs(px_rel + 0.055) * 18.0) * smoothstep(0.003, 0.0, abs(q.y - (HORIZON_Y - 0.013)));
+    wood += float3(1.0, 0.58, 0.22) * deck_rim * 0.30 * flicker;
+    col = lerp(col, wood, pier);
+
+    // Glowing lantern bulb + multi-radius warm amber bloom.
+    float d_l = length(q - lantern_p);
+    float3 lantern_col = float3(1.0, 0.62, 0.24);
+    float bulb = exp(-d_l * d_l * 45000.0);
+    float glow = exp(-d_l * d_l * 2200.0) * 0.42 + exp(-d_l * 16.0) * 0.075;
+    col += lantern_col * (bulb * 1.15 + glow) * flicker;
+
+    return col;
+}
+
+float firefly_layer(float2 p, float aspect, float aa)
+{
+    // Single-cell fast grid (no 3x3 neighbor loops) along the outer shoreline banks.
+    float density = 11.0;
+    float2 g = p * density;
+    float2 cell = floor(g);
+    float2 f = frac(g) - 0.5;
+    float seed = hash(cell + 83.7);
+    if (seed < 0.72)
+        return 0.0;
+
+    float2 center_p = (cell + 0.5) / density;
+    float band_y = exp(-sq((center_p.y - (HORIZON_Y - 0.06)) / 0.095));
+    if (center_p.y < HORIZON_Y - 0.18 || center_p.y > HORIZON_Y + 0.06)
+        return 0.0;
+    float bank = smoothstep(aspect * 0.12, aspect * 0.36, abs(center_p.x));
+
+    float2 wander = float2(
+        sin(time * (0.28 + 0.18 * seed) + seed * 19.0),
+        cos(time * (0.24 + 0.15 * seed) + seed * 31.0)
+    ) * 0.22;
+    float d = length(f - wander);
+    float pulse = pow(saturate(0.5 + 0.5 * sin(time * (0.9 + 0.85 * seed) + seed * 53.0)), 3.0);
+    float sz = max(aa * density * 1.2, 0.032);
+    float glow = exp(-sq(d / sz)) * 0.85 + exp(-d * d * 28.0) * 0.20;
+    return glow * pulse * band_y * bank;
 }
 
 float3 effect(float2 uv, float2 px)
 {
-    float2 img_size = max(wallpaper_size, 1.0);
-    float img_aspect = img_size.x / img_size.y;
-    float2 fit = resolution / img_size;
-    float2 shown = img_size * max(fit.x, fit.y) * 1.035;
-    float2 drift = float2(sin(time * 0.05), cos(time * 0.04)) * resolution * 0.004;
-    float hover_on = wx_hover();
-    float2 pointer_uv = mouse / max(resolution, 1.0);
-    float2 parallax = (hover_on > 0.5 && opt_parallax > 0.5)
-        ? (pointer_uv - 0.5) * resolution * 0.016
-        : float2(0.0, 0.0);
-    float2 origin_px = (resolution - shown) * 0.5;
-    float2 at = clamp((px + drift + parallax - origin_px) / shown, 0.001, 0.999);
-    float2 at_mouse = (mouse + drift + parallax - origin_px) / shown;
+    float height_px = max(resolution.y, 1.0);
+    float width_px = max(resolution.x, 1.0);
+    float aspect = width_px / height_px;
+    float aa = 1.0 / height_px;
 
-    // Water surface masks and perspective-foreshortened lake ripples.
-    float depth = max(at.y - HORIZON_Y, 0.0);
-    float water_mask = smoothstep(HORIZON_Y - 0.002, HORIZON_Y + 0.010, at.y);
-    float shore_fade = smoothstep(0.0, 0.022, depth);
+    // Height-unit panoramic coordinate: vertical always 0..1, horizontal expands smoothly on 32:9.
+    float2 p = float2((uv.x - 0.5) * aspect, uv.y);
 
-    float n_wave = fbm(float2(at.x * 6.0 + time * 0.06, depth * 18.0 - time * 0.08));
-    float wave1 = sin(52.0 * log(depth + 0.016) - time * 0.90 + n_wave * 2.4);
-    float wave2 = sin(at.x * 28.0 + depth * 64.0 + time * 0.65);
-    float amp = opt_water * water_mask * shore_fade * (0.35 + 0.65 * saturate(depth * 4.0));
-    float dx = (wave1 * 0.0024 + wave2 * 0.0009) * amp;
-    float dy = (wave1 * 0.0009) * amp;
+    // Landmarks stay cleanly off the center seam (uv.x = 0.5) on both 16:9 and dual 32:9 screens.
+    float2 moon_p = float2((0.24 - 0.5) * aspect, 0.23);
+    float pier_x = (0.77 - 0.5) * aspect;
+    float2 lantern_p = float2(pier_x - 0.055, HORIZON_Y - 0.036);
 
-    // Concentric ripples radiating from the pointer over the lake.
-    float ring_crest = 0.0;
-    if (opt_ripples > 0.5 && hover_on > 0.5 && at_mouse.y > HORIZON_Y - 0.02)
-    {
-        float2 diff_m = float2((at.x - at_mouse.x) * img_aspect, (at.y - at_mouse.y) * 2.4);
-        float dm = length(diff_m);
-        float2 dir = dm > 1e-4 ? (diff_m / dm) : float2(0.0, 0.0);
-        float ring_env = exp(-dm * 6.8) * smoothstep(0.0, 0.012, dm);
-        float ring_phase = sin(dm * 62.0 - time * 4.6);
-        float ring_wave = ring_phase * ring_env;
-        dx += dir.x * ring_wave * 0.0065 * water_mask * shore_fade;
-        dy += dir.y * ring_wave * 0.0065 * water_mask * shore_fade;
-        ring_crest = smoothstep(0.35, 1.0, ring_phase) * exp(-dm * 6.8) * smoothstep(0.015, 0.055, dm) * water_mask;
-    }
-
-    float2 sample_uv = clamp(at + float2(dx, dy), 0.001, 0.999);
-    float3 col = wallpaper.SampleLevel(wallpaper_sampler, sample_uv, 0).rgb;
-    float base_luma = dot(wallpaper.SampleLevel(wallpaper_sampler, at, 0).rgb,
-                          float3(0.2126, 0.7152, 0.0722));
-
-    // Delicate specular wave-crest sheen tinted gently by the theme accent.
-    float sheen = smoothstep(0.55, 0.98, wave1) * opt_water * water_mask * shore_fade
-                * (0.010 + 0.018 * exp(-depth * 4.5));
-    col += lerp(float3(0.65, 0.76, 0.92), accent, opt_tint) * (sheen + ring_crest * 0.075);
-
-    // Warm flickering glow around the pier lantern and dancing shimmer below it.
-    float flicker = 1.0 + 0.06 * sin(time * 2.3) + 0.04 * sin(time * 5.7 + 1.2) + 0.03 * sin(time * 11.3);
-    float2 dl = float2((at.x - LANTERN_UV.x) * img_aspect, at.y - LANTERN_UV.y);
-    float r_l = length(dl);
-    float3 lantern_col = float3(1.0, 0.62, 0.24);
-    col += lantern_col * (exp(-r_l * r_l * 1900.0) * 0.12 + exp(-r_l * 24.0) * 0.035) * flicker;
-
-    float refl_window = smoothstep(0.635, 0.655, at.y) * (1.0 - smoothstep(0.82, 0.88, at.y));
-    float x_off = (at.x - LANTERN_UV.x) * img_aspect + sin(depth * 95.0 - time * 1.9) * 0.004 * opt_water;
-    float shimmer = exp(-sq(x_off / (0.008 + depth * 0.05)))
-                  * exp(-max(at.y - 0.645, 0.0) * 14.0)
-                  * water_mask * refl_window;
-    float broken = 0.55 + 0.45 * sin(58.0 * log(depth + 0.02) - time * 1.6);
-    col += lantern_col * shimmer * broken * 0.065 * flicker;
-
-    // Time-of-day atmospheric mood (kept serene and dark).
+    // Time-of-day atmospheric mood (quiet twilight-night if clock option is off).
+    float twilight = 0.0;
+    float day_lift = 0.0;
     float night = 1.0;
     if (opt_clock > 0.5)
     {
-        float twilight = max(exp(-sq((clock.x - 6.5) / 1.6)), exp(-sq((clock.x - 19.2) / 1.8)));
-        float day_lift = smoothstep(6.5, 10.0, clock.x) * (1.0 - smoothstep(16.0, 19.5, clock.x));
+        twilight = max(exp(-sq((clock.x - 6.5) / 1.6)), exp(-sq((clock.x - 19.2) / 1.8)));
+        day_lift = smoothstep(6.5, 10.0, clock.x) * (1.0 - smoothstep(16.0, 19.5, clock.x));
         night = 1.0 - saturate(day_lift + twilight * 0.5);
-
-        float gap_glow = twilight
-                       * exp(-sq((at.y - (HORIZON_Y - 0.04)) / 0.11))
-                       * exp(-sq((at.x - 0.5) * 1.6));
-        col += float3(0.14, 0.07, 0.04) * gap_glow;
-        col *= lerp(1.0, 1.14, day_lift);
-        col *= lerp(1.0, 0.94, night);
     }
 
-    // Sparse twinkling stars strictly in the clear dark upper sky.
-    float sky_mask = smoothstep(HORIZON_Y - 0.06, HORIZON_Y - 0.28, at.y)
-                   * smoothstep(0.30, 0.12, base_luma);
-    float star_vis = (opt_clock > 0.5) ? lerp(0.28, 1.0, saturate(night + 0.45)) : 1.0;
-    float2 at_asp = float2(at.x * img_aspect, at.y);
-    float stars = star_layer(at_asp, 38.0, 0.955, 3.1) * 0.95
-                + star_layer(at_asp, 72.0, 0.968, 17.9) * 0.75;
-    float3 star_col = lerp(float3(0.84, 0.90, 1.0), highlight, 0.25);
-    col += star_col * stars * sky_mask * star_vis * 0.85;
+    float flicker = 1.0 + 0.06 * sin(time * 2.3) + 0.04 * sin(time * 5.7 + 1.2) + 0.03 * sin(time * 11.3);
 
-    // Drifting shoreline mist near the treeline and waterline.
-    if (opt_mist > 0.001)
+    float3 color;
+    if (uv.y <= HORIZON_Y)
     {
-        float m1 = fbm(float2(at.x * 3.2 - time * 0.018, at.y * 12.0));
-        float m2 = fbm(float2(at.x * 6.4 - time * 0.028 + 9.2, at.y * 18.0 + 3.7));
-        float mist_band = exp(-sq((at.y - (HORIZON_Y - 0.015)) / 0.085));
-        float mist_density = smoothstep(0.32, 0.85, m1 * 0.65 + m2 * 0.35) * mist_band;
-        float3 mist_col = lerp(float3(0.32, 0.40, 0.54), accent, 0.25 + 0.55 * opt_tint);
-        col += mist_col * mist_density * 0.055 * opt_mist;
+        color = render_above(p, aspect, moon_p, pier_x, lantern_p, flicker,
+                             night, twilight, day_lift, 0.0, aa);
+    }
+    else
+    {
+        float depth = uv.y - HORIZON_Y;
+        float shore_fade = smoothstep(0.0, 0.018, depth);
+
+        // Perspective-foreshortened gentle lake waves.
+        float n_wave = noise(float2(p.x * 5.5 + time * 0.06, depth * 18.0 - time * 0.08));
+        float wave1 = sin(56.0 * log(depth + 0.014) - time * 0.95 + n_wave * 2.6);
+        float wave2 = sin(p.x * 24.0 + depth * 64.0 + time * 0.65);
+        float amp = opt_water * shore_fade * (0.35 + 0.65 * saturate(depth * 3.5));
+        float dx = (wave1 * 0.0075 + wave2 * 0.0028) * amp;
+        float dy = (wave1 * 0.0040) * opt_water * shore_fade;
+
+        // Concentric ripples radiating from the pointer over the lake.
+        float ring_crest = 0.0;
+        if (opt_ripples > 0.5 && wx_hover() > 0.5 && mouse.y / height_px > HORIZON_Y - 0.02)
+        {
+            float2 mp = float2((mouse.x / width_px - 0.5) * aspect, mouse.y / height_px);
+            float2 diff_m = float2(p.x - mp.x, (p.y - mp.y) * 2.5);
+            float dm = length(diff_m);
+            float2 dir = dm > 1e-4 ? (diff_m / dm) : float2(0.0, 0.0);
+            float ring_env = exp(-dm * 5.2) * smoothstep(0.015, 0.055, dm);
+            float ring_phase = sin(dm * 54.0 - time * 4.4);
+            dx += dir.x * ring_phase * ring_env * 0.016 * shore_fade;
+            dy += dir.y * ring_phase * ring_env * 0.016 * shore_fade;
+            ring_crest = smoothstep(0.35, 1.0, ring_phase) * ring_env;
+        }
+
+        // True mirrored reflection sampled through the rippled surface.
+        float2 refl_q = float2(p.x + dx, HORIZON_Y - depth * 0.90 + dy);
+        float3 refl = render_above(refl_q, aspect, moon_p, pier_x, lantern_p, flicker,
+                                   night, twilight, day_lift, 1.0, aa * 1.4);
+
+        float refl_amt = lerp(0.76, 0.34, saturate(depth * 2.2));
+        float3 water_base = lerp(float3(0.008, 0.012, 0.022),
+                                 float3(0.014, 0.022, 0.036),
+                                 saturate(accent.b * 0.3 + opt_tint * 0.3));
+        color = lerp(water_base, refl, refl_amt);
+
+        // Broken silver-blue moonbeam shimmer below the moon.
+        float mx_off = (p.x + dx * 1.4) - moon_p.x;
+        float moon_col = exp(-sq(mx_off / (0.022 + depth * 0.11))) * exp(-depth * 3.1);
+        float broken_m = 0.50 + 0.50 * sin(64.0 * log(depth + 0.018) - time * 1.1 + n_wave * 2.2);
+        color += lerp(float3(0.76, 0.85, 0.98), highlight, 0.2) * moon_col * broken_m * 0.13 * shore_fade;
+
+        // Warm flickering lantern reflection shimmer below the pier.
+        float lx_off = (p.x + dx * 1.8) - lantern_p.x;
+        float lan_col = exp(-sq(lx_off / (0.008 + depth * 0.045))) * exp(-depth * 9.5);
+        float broken_l = 0.55 + 0.45 * sin(58.0 * log(depth + 0.02) - time * 1.6);
+        color += float3(1.0, 0.62, 0.24) * lan_col * broken_l * 0.16 * flicker * shore_fade;
+
+        // Subtle wave-crest moonlight & pointer-ripple sheen.
+        float sheen = smoothstep(0.58, 0.98, wave1) * opt_water * shore_fade * 0.016
+                    + ring_crest * 0.065;
+        color += lerp(float3(0.68, 0.78, 0.94), accent, opt_tint * 0.6) * sheen;
+
+        // Open windows softly shimmer on the lake below their horizontal spans.
+        if (opt_windows > 0.5 && window_count > 0.5)
+        {
+            float w_total = 0.0;
+            int count = min((int)window_count, 16);
+            for (int i = 0; i < count; i++)
+            {
+                float4 w = windows[i];
+                float wx0 = (w.x / width_px - 0.5) * aspect;
+                float wx1 = ((w.x + w.z) / width_px - 0.5) * aspect;
+                float wx_dist = max(max(wx0 - p.x, p.x - wx1), 0.0);
+                float h_mask = exp(-sq(wx_dist / (0.06 + depth * 0.10)));
+                float v_fade = exp(-depth * 4.8);
+                w_total = max(w_total, h_mask * v_fade * (0.55 + 0.45 * wave1));
+            }
+            color += lerp(accent, highlight, 0.35) * w_total * 0.055;
+        }
     }
 
-    // Gentle fireflies drifting along the shoreline and pine banks.
+    // Super subtle soft haze hugging the waterline.
+    color += lerp(float3(0.18, 0.24, 0.34), accent, opt_tint * 0.4)
+           * exp(-sq((uv.y - HORIZON_Y) / 0.0045)) * 0.085;
+
+    // Drifting shoreline mist (fbm guarded strictly to the horizon band).
+    if (opt_mist > 0.001 && abs(uv.y - HORIZON_Y) < 0.17)
+    {
+        float m1 = fbm(float2(p.x * 1.45 - time * 0.016, uv.y * 12.0));
+        float m2 = fbm(float2(p.x * 2.9 - time * 0.025 + 8.3, uv.y * 18.0 + 3.1));
+        float mist_band = exp(-sq((uv.y - (HORIZON_Y - 0.012)) / 0.072));
+        float mist_density = smoothstep(0.34, 0.84, m1 * 0.65 + m2 * 0.35) * mist_band;
+        float3 mist_col = lerp(float3(0.32, 0.40, 0.54), accent, 0.25 + 0.50 * opt_tint);
+        color += mist_col * mist_density * 0.075 * opt_mist;
+    }
+
+    // Fast single-cell fireflies drifting along the outer pine banks.
     if (opt_fireflies > 0.5)
     {
-        float ff = firefly_layer(at, img_aspect);
-        float3 ff_col = lerp(float3(1.0, 0.78, 0.35), highlight, 0.2);
-        col += ff_col * ff * 0.48;
+        float ff = firefly_layer(p, aspect, aa);
+        color += lerp(float3(1.0, 0.78, 0.35), highlight, 0.2) * ff * 0.55;
     }
 
     // Restrained theme tint and subtle corner vignette.
     float tint_amt = saturate(opt_tint);
-    col = lerp(col, col * lerp(float3(1.0, 1.0, 1.0), accent * 1.4 + 0.25, 0.45) + accent * 0.022,
-               tint_amt * 0.55);
+    color = lerp(color, color * lerp(float3(1.0, 1.0, 1.0), accent * 1.35 + 0.25, 0.40) + accent * 0.018,
+                 tint_amt * 0.45);
 
     float2 c = uv - 0.5;
-    col *= 1.0 - 0.35 * dot(c, c);
-    return col;
+    color *= 1.0 - 0.30 * dot(c, c);
+    return color;
 }

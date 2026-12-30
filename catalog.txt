@@ -17,5 +17,5 @@ ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide t
 skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio
 snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-
 starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-
-stillwater	1.0	background	WinEx	Nature	-	1.0:74232236b3bd23d6	Stillwater	A dark mountain lake at night with living water ripples, drifting mist, fireflies and starlight. The pointer shifts the view and sends ripples across the water.	pointer
+stillwater	1.1	background	WinEx	Nature	-	1.1:372df24a540b92ee	Stillwater	A panoramic night mountain lake with moonlit ripples, drifting mist, fireflies, starlight and a glowing pier lantern. The pointer ripples the water, and open windows shimmer softly on the lake.	windows,pointer
 strings	1.0	background	WinEx	Sound	-	1.0:6f9883fefc0b3942	Strings	Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.	audio
