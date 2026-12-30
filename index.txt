@@ -1,10 +1,12 @@
 WinEx module index 1
 atmosphere	1.1	WinEx	atmosphere.hlsl	module.txt
 #files	atmosphere	7064fe37b22367e1	f09615eabbcc0650
-aurora	1.0	WinEx	aurora.hlsl	module.txt
-#files	aurora	201408f31d04d8d2	52408c179691b29d
+aurora-sky	1.0	WinEx	aurora-sky.hlsl	module.txt
+#files	aurora-sky	201408f31d04d8d2	be1ffc63d2d1473d
 bokeh	1.1	WinEx	bokeh.hlsl	module.txt
 #files	bokeh	51944480d4d06176	81d58ab9b814de25
+brushfire	1.0	WinEx	brushfire.hlsl	module.txt
+#files	brushfire	9a784981f8f6833e	de8dc428f68c0178
 caustics	1.1	WinEx	caustics.hlsl	module.txt
 #files	caustics	32454b70aef7c41b	33b3652a35306c74
 chladni	1.0	WinEx	chladni.hlsl	module.txt
@@ -15,26 +17,24 @@ circuit	1.2	WinEx	circuit.hlsl	module.txt
 #files	circuit	996d62993dc86476	4aa672f100637245
 contours	1.2	WinEx	contours.hlsl	module.txt
 #files	contours	87f0f1e0e9cbd20e	3fdc9375286e3577
-ember	1.0	WinEx	ember.hlsl	module.txt
-#files	ember	9a784981f8f6833e	b749bba05e483b4a
 embers	1.2	WinEx	embers.hlsl	module.txt
 #files	embers	dde9a11e83917d55	70dd270f219ba296
 facets	1.2	WinEx	facets.hlsl	module.txt
 #files	facets	7bfb1863cdfe4a02	4869f31c70b4c336
 glass	1.2	WinEx	glass.hlsl	module.txt
 #files	glass	11678e7a21b33326	221f832332c29b4f
-grid	1.0	WinEx	grid.hlsl	module.txt
-#files	grid	c12a0239c87af74c	21e6203a44337e45
 hexgrid	1.2	WinEx	hexgrid.hlsl	module.txt
 #files	hexgrid	cc1562e258d3e775	705f6227950e7325
 horizon	1.1	WinEx	horizon.hlsl	module.txt
 #files	horizon	3996353198d34fa1	dfb7e48ff25a9d59
+horizon-grid	1.0	WinEx	horizon-grid.hlsl	module.txt
+#files	horizon-grid	c12a0239c87af74c	5f2e4ebe22fa91ed
 ink	1.2	WinEx	ink.hlsl	module.txt
 #files	ink	a894bd7b7daf2ea2	462e142186a033df
 matrix	1.3	WinEx	glyphs.png	matrix.hlsl	module.txt
 #files	matrix	dff4debba85d63f6	dac61284b9657866	a42a048e45d46dca
-nebula	1.0	WinEx	module.txt	nebula.hlsl
-#files	nebula	ab4a0b3af2e6ce06	75018c9e1c8bc09f
+nebula-cloud	1.0	WinEx	module.txt	nebula-cloud.hlsl
+#files	nebula-cloud	1b71e839d42d6bdc	75018c9e1c8bc09f
 orbits	1.2	WinEx	module.txt	orbits.hlsl
 #files	orbits	935dcc1814bad9df	4f543177c4970aab
 pulse	1.0	WinEx	module.txt	pulse.hlsl

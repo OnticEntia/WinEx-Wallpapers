@@ -5,5 +5,5 @@ author=WinEx
 version=1.0
 category=Nature
 description=Slow aurora ribbons drifting across a dark polar sky.
-entry=aurora.hlsl
+entry=aurora-sky.hlsl
 reads=

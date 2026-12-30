@@ -1,22 +1,22 @@
 WinEx module catalog 1
 atmosphere	1.1	background	WinEx	Nature	online	1.1:d7e54d196bab2f52	Atmosphere	A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.	-
-aurora	1.0	background	WinEx	Nature	-	1.0:6b8f4e363b51b78d	Aurora	Slow aurora ribbons drifting across a dark polar sky.	-
+aurora-sky	1.0	background	WinEx	Nature	-	1.0:6b8f4e363b51b78d	Aurora	Slow aurora ribbons drifting across a dark polar sky.	-
 bokeh	1.1	background	WinEx	Nature	-	1.1:245643cf4218fa95	Bokeh	Soft out-of-focus lights of several sizes drifting in the dark.	-
+brushfire	1.0	background	WinEx	Abstract	-	1.0:94bf80f1e547f0e1	Ember	Black field with sweeping brush strokes in your accent colour, hot cores and drifting sparks.	pointer
 caustics	1.1	background	WinEx	Nature	-	1.1:b65d2df38a254984	Caustics	Sunlight rippling on the floor of shallow water, with shafts of light from above.	-
 chladni	1.0	background	WinEx	Sound	-	1.0:b2f1808a68786705	Chladni	Standing-wave nodal lines across a dark resonant plate, driven by sound and master volume. The pointer damps the plate, open windows bend the waves, and muting stills it.	windows,pointer,audio,volume
 chronometer	1.2	background	WinEx	Abstract	-	1.2:facd89bbdff6405f	Chronometer	An architectural desktop instrument surface: precision clock, live audio and volume arcs, per-core CPU ring, GPU, memory, disk and network meters with rolling history graphs. No boxes.	cpu,memory,network,disk,gpu,audio,volume
 circuit	1.2	background	WinEx	Abstract	-	1.2:b929aed8a77ec33a	Circuit	A circuit board of faint traces with signals running along them, busier when the processor is.	cpu
 contours	1.2	background	WinEx	Abstract	-	1.2:13ec64a56ad13226	Contours	The contour lines of a slowly shifting landscape, like a map that is never finished.	pointer
-ember	1.0	background	WinEx	Abstract	-	1.0:94bf80f1e547f0e1	Ember	Black field with sweeping brush strokes in your accent colour, hot cores and drifting sparks.	pointer
 embers	1.2	background	WinEx	Nature	-	1.2:c35b6b99a6f4f46f	Rising embers	Sparks drifting up through dark smoke, in your accent colour.	pointer
 facets	1.2	background	WinEx	Abstract	-	1.2:b84b6729b1e4903d	Facets	A sheet of triangular facets catching a slow light, like cut stone.	pointer
 glass	1.2	background	WinEx	Abstract	-	1.2:1e745bfcae952fb8	Stained glass	Leaded panes of dim coloured glass with a light moving behind them.	pointer
-grid	1.0	background	WinEx	Retro	-	1.0:0be141a94514cb29	Grid	A glowing perspective grid floor running to the horizon in your accent colour.	-
 hexgrid	1.2	background	WinEx	Abstract	-	1.2:6fc21ee5880b643f	Breathing hexagons	A honeycomb whose cells light and fade in slow waves, brighter near the pointer.	pointer
 horizon	1.1	background	WinEx	Nature	-	1.1:f2eab8520022c91a	Low sun	A banded sun setting behind dark hills over rippling water, under faint scanlines.	-
+horizon-grid	1.0	background	WinEx	Retro	-	1.0:0be141a94514cb29	Grid	A glowing perspective grid floor running to the horizon in your accent colour.	-
 ink	1.2	background	WinEx	Nature	-	1.2:0cefc2dd7def01ed	Ink in water	Ink curling through still water; the pointer stirs it.	pointer
 matrix	1.3	background	WinEx	Abstract	-	1.3:538767416bcbb31d	Matrix	Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.	cpu,windows,network,audio,volume
-nebula	1.0	background	WinEx	Space	-	1.0:dc45ecedbbf6138d	Nebula	Slow clouds of glowing gas in your accent colour over a field of twinkling stars.	-
+nebula-cloud	1.0	background	WinEx	Space	-	1.0:dc45ecedbbf6138d	Nebula	Slow clouds of glowing gas in your accent colour over a field of twinkling stars.	-
 orbits	1.2	background	WinEx	Abstract	-	1.2:0f5c5e9356c637d2	Orbits	A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.	-
 pulse	1.0	background	WinEx	Sound	-	1.0:4407f8f04e958eed	Pulse	Faint rings around a soft light that swell with the bass and glint with the treble. Still when nothing plays.	audio
 rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.	-

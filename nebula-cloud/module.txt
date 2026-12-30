@@ -5,5 +5,5 @@ author=WinEx
 version=1.0
 category=Space
 description=Slow clouds of glowing gas in your accent colour over a field of twinkling stars.
-entry=nebula.hlsl
+entry=nebula-cloud.hlsl
 reads=
