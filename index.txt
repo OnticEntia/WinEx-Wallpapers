@@ -33,6 +33,8 @@ skyline	1.0	WinEx	module.txt	skyline.hlsl
 #files	skyline	27038570c616c081	b5b7b42bf04f3edd
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 #files	snowfall	50539789c1db4b72	2753c4abb8a3168e
+starchart	1.0	WinEx	module.txt	starchart.hlsl
+#files	starchart	b4627369aad4f9f2	b850cd2ece5f62e9
 starfield	1.2	WinEx	module.txt	starfield.hlsl
 #files	starfield	15420a3ebe43e80f	5bc2dda21c946777
 stillwater	1.2	WinEx	module.txt	stillwater.hlsl

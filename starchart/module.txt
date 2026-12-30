@@ -1,0 +1,20 @@
+format=19
+name=Star chart
+kind=background
+author=WinEx
+version=1.0
+description=A live celestial star chart for your latitude, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.
+category=Nature
+entry=starchart.hlsl
+reads=audio,cpu,network
+reading=down,network.down,,1.2
+reading=up,network.up,,0.4
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=style,choice,Projection,panoramic,panoramic|planisphere
+option=lat,slider,Latitude,40,-60,70
+option=lon,slider,Longitude,-95,-180,180
+option=lines,toggle,Constellation lines,on
+option=grid,toggle,Celestial grid & ecliptic,on
+option=glitter,slider,Living glitter & meteors,1,0,2
+option=palette,choice,Style,midnight,midnight|brass|theme

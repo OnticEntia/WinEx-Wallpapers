@@ -16,6 +16,7 @@ rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin strea
 ribbons	1.1	background	WinEx	Abstract	-	1.1:73a5066716dc5c9b	Silk ribbons	Wide translucent ribbons that drift and twist slowly across the dark.	-
 skyline	1.0	background	WinEx	Sound	-	1.0:0874127c25918d4b	Skyline	The sound that plays as a low skyline along the bottom of the desktop, mirrored in still water. A quiet horizon when nothing plays.	audio
 snowfall	1.1	background	WinEx	Nature	-	1.1:e302ca66f7d61c14	Snowfall	Snow falling past a line of spruce at night.	-
+starchart	1.0	background	WinEx	Nature	-	1.0:c944b7577c4bc6be	Star chart	A live celestial star chart for your latitude, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.	cpu,network,audio
 starfield	1.2	background	WinEx	Nature	-	1.2:0171ae84925ea65a	Starfield	Three depths of slowly drifting, twinkling stars over a faint haze in your accent colour.	-
 stillwater	1.2	background	WinEx	Nature	-	1.2:e31bca2ac482c7e1	Stillwater	A panoramic mountain lake alive with your machine: sky follows the clock, water ripples with sound, stars and fireflies stir with CPU, mist with network, and the pier lantern with GPU.	cpu,windows,pointer,network,gpu,audio
 strings	1.0	background	WinEx	Sound	-	1.0:6f9883fefc0b3942	Strings	Taut strings across the dark, each sounding with its own pitch: the low ones at the bottom, the high ones at the top. They hang still when nothing plays.	audio
