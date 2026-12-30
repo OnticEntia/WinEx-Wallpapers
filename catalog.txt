@@ -11,7 +11,7 @@ glass	1.2	background	WinEx	Abstract	-	1.2:1e745bfcae952fb8	Stained glass	Leaded 
 hexgrid	1.2	background	WinEx	Abstract	-	1.2:6fc21ee5880b643f	Breathing hexagons	A honeycomb whose cells light and fade in slow waves, brighter near the pointer.	pointer
 horizon	1.1	background	WinEx	Nature	-	1.1:f2eab8520022c91a	Low sun	A banded sun setting behind dark hills over rippling water, under faint scanlines.	-
 ink	1.2	background	WinEx	Nature	-	1.2:0cefc2dd7def01ed	Ink in water	Ink curling through still water; the pointer stirs it.	pointer
-matrix	1.2	background	WinEx	Abstract	-	1.2:faf142e4f11bfa7e	Matrix	Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.	cpu,windows,network,audio,volume
+matrix	1.3	background	WinEx	Abstract	-	1.3:538767416bcbb31d	Matrix	Crisp procedural glyph rain driven by your machine: CPU cores heat each column, network sends bright data bursts, sound glitches the stream, open windows deflect the rain, and muting ghosts it.	cpu,windows,network,audio,volume
 orbits	1.2	background	WinEx	Abstract	-	1.2:0f5c5e9356c637d2	Orbits	A quiet orrery that tells the time: three bodies circle once an hour-hand turn, an hour and a minute.	-
 pulse	1.0	background	WinEx	Sound	-	1.0:4407f8f04e958eed	Pulse	Faint rings around a soft light that swell with the bass and glint with the treble. Still when nothing plays.	audio
 rainfall	1.1	background	WinEx	Nature	-	1.1:166c7807f6b378e2	Slow rain	Thin streaks of rain falling slowly at a slant, with mist gathering near the ground.	-

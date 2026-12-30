@@ -1,149 +1,61 @@
-// Matrix: crisp procedural katakana-inspired vector glyph rain with optional
-// 3D depth layers, subtle CRT scanlines, and live reactivity to your whole
-// machine. Logical CPU cores (`cores=`) heat individual columns brighter and
-// longer, network traffic sends bright white-tipped packet bursts flashing
-// downward, open windows catch splashing sparks along their top edges and
-// cast soft shadow gaps underneath, bass sends horizontal shock-waves, treble
-// sparks rogue glyph flips, volume scales overall glow, and muting ghosts the
-// rain into quiet standby. Every animation uses strictly monotonic `time`.
+// Matrix: crisp falling rain built from a 128-character glyph atlas
+// (`glyphs.png`: 48 Japanese katakana, 48 horizontally mirrored katakana,
+// 16 digits and terminal symbols, and 16 kanji/cyber symbols), with
+// optional 3D depth layers, subtle CRT scanlines, and live machine
+// reactivity. All randomness uses a 32-bit integer hash so glyphs stay
+// richly varied even after weeks of uptime with zero float32 sin() collapse.
+// Each individual drop gets its own skewed length (short bursts, medium
+// trails, and long curtains) wrapped cleanly by wave index so streams never
+// pile up along the bottom at any glyph size, density, or monitor height.
+//
+// `reads=audio,cpu,network,windows,volume` heats columns by logical CPU
+// core (`cores=`), flashes white-tipped network packet bursts, catches
+// tight splash sparks along open window top edges with soft shadow gaps
+// underneath, ripples with bass, sparks rogue flips on treble, scales glow
+// with master volume, and ghosts the rain when muted.
 
-float seg_d(float2 p, float2 a, float2 b)
+uint uhash_u(uint x, uint y, uint z)
 {
-    float2 pa = p - a;
-    float2 ba = b - a;
-    float h = saturate(dot(pa, ba) / max(dot(ba, ba), 1e-6));
-    return length(pa - ba * h);
+    uint h = x * 374761393u + y * 668265263u + z * 2147483647u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return h ^ (h >> 16);
 }
 
-// 24 distinct sleek katakana-inspired & Matrix vector glyphs inside cell uv [0, 1]^2.
-float glyph_alpha(float2 uv, float id, float aa)
+float uhash(uint x, uint y, uint z)
 {
-    if (uv.x < 0.10 || uv.x > 0.90 || uv.y < 0.08 || uv.y > 0.92)
+    return (float)(uhash_u(x, y, z) & 0x00ffffffu) * (1.0 / 16777216.0);
+}
+
+// Samples one glyph from the 16x8 128-character atlas (`glyphs.png`).
+float glyph_alpha(float2 cell_uv, uint glyph_idx)
+{
+    if (cell_uv.x < 0.04 || cell_uv.x > 0.96 || cell_uv.y < 0.04 || cell_uv.y > 0.96)
         return 0.0;
-
-    int k = (int)clamp(floor(frac(id) * 24.0), 0.0, 23.0);
-    float d = 1e5;
-
-    if (k == 0) { // ア
-        d = min(d, seg_d(uv, float2(0.20, 0.20), float2(0.82, 0.20)));
-        d = min(d, seg_d(uv, float2(0.82, 0.20), float2(0.64, 0.44)));
-        d = min(d, seg_d(uv, float2(0.52, 0.34), float2(0.28, 0.84)));
-    } else if (k == 1) { // イ
-        d = min(d, seg_d(uv, float2(0.76, 0.16), float2(0.20, 0.54)));
-        d = min(d, seg_d(uv, float2(0.54, 0.34), float2(0.54, 0.84)));
-    } else if (k == 2) { // ウ
-        d = min(d, seg_d(uv, float2(0.50, 0.14), float2(0.50, 0.28)));
-        d = min(d, seg_d(uv, float2(0.22, 0.28), float2(0.78, 0.28)));
-        d = min(d, seg_d(uv, float2(0.22, 0.28), float2(0.22, 0.46)));
-        d = min(d, seg_d(uv, float2(0.78, 0.28), float2(0.36, 0.84)));
-    } else if (k == 3) { // エ
-        d = min(d, seg_d(uv, float2(0.24, 0.20), float2(0.76, 0.20)));
-        d = min(d, seg_d(uv, float2(0.50, 0.20), float2(0.50, 0.80)));
-        d = min(d, seg_d(uv, float2(0.18, 0.80), float2(0.82, 0.80)));
-    } else if (k == 4) { // カ
-        d = min(d, seg_d(uv, float2(0.20, 0.34), float2(0.80, 0.34)));
-        d = min(d, seg_d(uv, float2(0.80, 0.34), float2(0.72, 0.82)));
-        d = min(d, seg_d(uv, float2(0.72, 0.82), float2(0.54, 0.74)));
-        d = min(d, seg_d(uv, float2(0.52, 0.16), float2(0.24, 0.82)));
-    } else if (k == 5) { // キ
-        d = min(d, seg_d(uv, float2(0.22, 0.34), float2(0.78, 0.28)));
-        d = min(d, seg_d(uv, float2(0.18, 0.58), float2(0.82, 0.52)));
-        d = min(d, seg_d(uv, float2(0.46, 0.16), float2(0.56, 0.84)));
-    } else if (k == 6) { // コ
-        d = min(d, seg_d(uv, float2(0.22, 0.24), float2(0.78, 0.24)));
-        d = min(d, seg_d(uv, float2(0.78, 0.24), float2(0.78, 0.76)));
-        d = min(d, seg_d(uv, float2(0.22, 0.76), float2(0.78, 0.76)));
-    } else if (k == 7) { // サ
-        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
-        d = min(d, seg_d(uv, float2(0.34, 0.18), float2(0.34, 0.56)));
-        d = min(d, seg_d(uv, float2(0.66, 0.16), float2(0.56, 0.84)));
-    } else if (k == 8) { // シ
-        d = min(d, seg_d(uv, float2(0.24, 0.22), float2(0.40, 0.32)));
-        d = min(d, seg_d(uv, float2(0.20, 0.44), float2(0.36, 0.54)));
-        d = min(d, seg_d(uv, float2(0.28, 0.82), float2(0.78, 0.34)));
-    } else if (k == 9) { // ス
-        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.78, 0.22)));
-        d = min(d, seg_d(uv, float2(0.78, 0.22), float2(0.22, 0.82)));
-        d = min(d, seg_d(uv, float2(0.54, 0.52), float2(0.80, 0.82)));
-    } else if (k == 10) { // テ
-        d = min(d, seg_d(uv, float2(0.28, 0.20), float2(0.72, 0.20)));
-        d = min(d, seg_d(uv, float2(0.18, 0.44), float2(0.82, 0.44)));
-        d = min(d, seg_d(uv, float2(0.54, 0.44), float2(0.32, 0.84)));
-    } else if (k == 11) { // ト
-        d = min(d, seg_d(uv, float2(0.36, 0.16), float2(0.36, 0.84)));
-        d = min(d, seg_d(uv, float2(0.36, 0.44), float2(0.76, 0.58)));
-    } else if (k == 12) { // ナ
-        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
-        d = min(d, seg_d(uv, float2(0.54, 0.16), float2(0.34, 0.84)));
-    } else if (k == 13) { // ニ
-        d = min(d, seg_d(uv, float2(0.28, 0.34), float2(0.72, 0.34)));
-        d = min(d, seg_d(uv, float2(0.18, 0.70), float2(0.82, 0.70)));
-    } else if (k == 14) { // ハ
-        d = min(d, seg_d(uv, float2(0.40, 0.22), float2(0.20, 0.80)));
-        d = min(d, seg_d(uv, float2(0.60, 0.22), float2(0.80, 0.80)));
-    } else if (k == 15) { // フ
-        d = min(d, seg_d(uv, float2(0.22, 0.24), float2(0.78, 0.24)));
-        d = min(d, seg_d(uv, float2(0.78, 0.24), float2(0.32, 0.82)));
-    } else if (k == 16) { // ホ
-        d = min(d, seg_d(uv, float2(0.18, 0.36), float2(0.82, 0.36)));
-        d = min(d, seg_d(uv, float2(0.50, 0.16), float2(0.50, 0.84)));
-        d = min(d, seg_d(uv, float2(0.32, 0.54), float2(0.20, 0.76)));
-        d = min(d, seg_d(uv, float2(0.68, 0.54), float2(0.80, 0.76)));
-    } else if (k == 17) { // ラ
-        d = min(d, seg_d(uv, float2(0.28, 0.20), float2(0.72, 0.20)));
-        d = min(d, seg_d(uv, float2(0.20, 0.42), float2(0.78, 0.42)));
-        d = min(d, seg_d(uv, float2(0.78, 0.42), float2(0.32, 0.84)));
-    } else if (k == 18) { // リ
-        d = min(d, seg_d(uv, float2(0.30, 0.20), float2(0.30, 0.58)));
-        d = min(d, seg_d(uv, float2(0.68, 0.16), float2(0.68, 0.58)));
-        d = min(d, seg_d(uv, float2(0.68, 0.58), float2(0.42, 0.84)));
-    } else if (k == 19) { // ロ
-        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.78, 0.22)));
-        d = min(d, seg_d(uv, float2(0.22, 0.78), float2(0.78, 0.78)));
-        d = min(d, seg_d(uv, float2(0.22, 0.22), float2(0.22, 0.78)));
-        d = min(d, seg_d(uv, float2(0.78, 0.22), float2(0.78, 0.78)));
-    } else if (k == 20) { // ン
-        d = min(d, seg_d(uv, float2(0.24, 0.26), float2(0.40, 0.38)));
-        d = min(d, seg_d(uv, float2(0.26, 0.80), float2(0.80, 0.32)));
-    } else if (k == 21) { // 0 / slashed zero
-        d = min(d, seg_d(uv, float2(0.26, 0.18), float2(0.74, 0.18)));
-        d = min(d, seg_d(uv, float2(0.74, 0.18), float2(0.74, 0.82)));
-        d = min(d, seg_d(uv, float2(0.26, 0.82), float2(0.74, 0.82)));
-        d = min(d, seg_d(uv, float2(0.26, 0.18), float2(0.26, 0.82)));
-        d = min(d, seg_d(uv, float2(0.26, 0.76), float2(0.74, 0.24)));
-    } else if (k == 22) { // 5
-        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.76, 0.18)));
-        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.24, 0.48)));
-        d = min(d, seg_d(uv, float2(0.24, 0.48), float2(0.76, 0.48)));
-        d = min(d, seg_d(uv, float2(0.76, 0.48), float2(0.76, 0.82)));
-        d = min(d, seg_d(uv, float2(0.24, 0.82), float2(0.76, 0.82)));
-    } else { // 2
-        d = min(d, seg_d(uv, float2(0.24, 0.18), float2(0.76, 0.18)));
-        d = min(d, seg_d(uv, float2(0.76, 0.18), float2(0.76, 0.50)));
-        d = min(d, seg_d(uv, float2(0.24, 0.50), float2(0.76, 0.50)));
-        d = min(d, seg_d(uv, float2(0.24, 0.50), float2(0.24, 0.82)));
-        d = min(d, seg_d(uv, float2(0.24, 0.82), float2(0.76, 0.82)));
-    }
-
-    float thick = 0.052;
-    return smoothstep(thick + aa, max(thick - aa, 0.0), d);
+    uint gx = glyph_idx & 15u;
+    uint gy = (glyph_idx >> 4) & 7u;
+    float2 inset = lerp(float2(0.06, 0.06), float2(0.94, 0.94), cell_uv);
+    float2 atlas_uv = (float2((float)gx, (float)gy) + inset) / float2(16.0, 8.0);
+    return wallpaper.SampleLevel(wallpaper_sampler, atlas_uv, 0).r;
 }
 
 // Evaluates one rain layer returning float2(glyph_intensity, head_flash).
-float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, float seed,
+float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, uint seed_u,
                     float bass, float treble, float net_load, float chaos,
-                    float win_shadow, float aa_px)
+                    float win_shadow)
 {
     float glyph_size = clamp(opt_size, 0.5, 2.0);
     float dens = clamp(opt_density, 0.25, 2.0);
-    float2 cell_sz = float2(20.0, 26.0) * glyph_size / scale;
+    float2 cell_sz = float2(20.0, 24.0) * glyph_size / scale;
     float2 gq = q / cell_sz;
     float col = floor(gq.x);
     float row = floor(gq.y);
     float2 cell_uv = frac(gq);
 
+    uint col_u = (uint)(col + 10000.0);
+    uint row_u = (uint)(row + 10000.0);
+
     // Density gate: sparse dramatic rain at 0.25, dense downpour at 2.0.
-    float col_on = step(saturate(0.55 - dens * 0.42), hash(float2(col, seed + 31.9)));
+    float col_on = step(saturate(0.55 - dens * 0.42), uhash(col_u, 0u, seed_u + 31u));
     if (col_on < 0.5)
         return float2(0.0, 0.0);
 
@@ -152,58 +64,62 @@ float2 matrix_layer(float2 q, float width_q, float scale, float speed_mult, floa
     float core_n = wx_core_count();
     float core_load = (core_n > 0.5) ? saturate(wx_core(floor(col_x_uv * core_n))) : 0.0;
 
-    float col_s1 = hash(float2(col, seed));
-    float col_s2 = hash(float2(col, seed + 5.7));
-    float col_s3 = hash(float2(col, seed + 13.1));
+    float col_s1 = uhash(col_u, 1u, seed_u);
+    float col_s2 = uhash(col_u, 5u, seed_u + 7u);
+    float col_s3 = uhash(col_u, 13u, seed_u + 11u);
 
-    // Strictly monotonic time drives stream motion; true positive modulo wraps forever.
-    float speed = (3.8 + 7.2 * col_s1) * speed_mult * opt_speed;
-    float period_base = lerp(112.0, 34.0, saturate(dens * 0.5));
-    float period = period_base * (0.78 + 0.52 * col_s2);
-    float head = frac((time * speed + col_s3 * 120.0) / max(period, 1.0)) * period;
-    float trail = max(frac((head - row) / max(period, 1.0)) * period, 0.0);
+    // Wave-indexed wrap on strictly monotonic time: zero negative trails ever.
+    float speed = (3.6 + 7.4 * col_s1) * speed_mult * opt_speed;
+    float period_base = lerp(120.0, 44.0, saturate(dens * 0.5));
+    float period = period_base * (0.58 + 1.28 * col_s2);
+    float pos = time * speed + col_s3 * 120.0;
+    float raw_wave = floor((pos - row) / max(period, 1.0));
+    float trail = max(pos - row - raw_wave * period, 0.0);
+    uint wave_u = (uint)(raw_wave + 1000000.0);
 
-    float len = min((10.0 + 18.0 * hash(float2(col, seed + 21.3)))
-                  * (0.85 + 0.48 * core_load)
-                  * clamp(opt_length, 0.4, 2.5), period * 0.90);
+    // Skewed per-drop length: short 4-10 char drops, medium trails, long curtains.
+    float u_len = uhash(col_u, wave_u, seed_u + 21u);
+    float base_len = lerp(4.0, 40.0, u_len * u_len * 0.65 + u_len * 0.35);
+    float len = clamp(base_len * (0.80 + 0.55 * core_load) * clamp(opt_length, 0.4, 2.5),
+                      3.0, period * 0.85);
     float head_mask = smoothstep(1.25, 0.0, trail);
     float tail_mask = exp(-trail / max(len * 0.44, 1.0)) * step(trail, len);
 
-    // Network burst streak: occasional fast white-tipped high-priority packet.
+    // Network burst streak: fast white-tipped packet using the same safe wrap.
     float burst_mask = 0.0;
     if (net_load > 0.02)
     {
         float b_period = 58.0 + 34.0 * col_s3;
         float b_speed = (12.0 + 14.0 * col_s2) * speed_mult * opt_speed;
-        float b_head = frac((time * b_speed + col_s1 * 90.0) / max(b_period, 1.0)) * b_period;
-        float b_trail = max(frac((b_head - row) / max(b_period, 1.0)) * b_period, 0.0);
-        float b_active = step(1.0 - net_load * 0.65, col_s2);
+        float b_pos = time * b_speed + col_s1 * 90.0;
+        float b_wave = floor((b_pos - row) / max(b_period, 1.0));
+        float b_trail = max(b_pos - row - b_wave * b_period, 0.0);
+        float b_active = step(1.0 - net_load * 0.65, uhash(col_u, (uint)(b_wave + 1000000.0), seed_u + 89u));
         burst_mask = b_active * smoothstep(5.5, 0.0, b_trail) * 0.85;
     }
 
-    // Glyph brightness before vector sampling (early out for dark empty cells).
+    // Early out for dark empty cells before sampling the glyph atlas.
     float heat = 0.72 + 0.58 * core_load;
     float cell_lum = (tail_mask * (0.38 + 0.42 * heat) + head_mask * 1.15 + burst_mask)
                    * win_shadow;
     if (cell_lum < 0.015)
         return float2(0.0, 0.0);
 
-    // Flip glyphs faster at the leading edge; opt_flip=0 holds symbols steady.
-    float flip_rate = ((trail < 1.3) ? 9.0 : (0.9 + 1.9 * hash(float2(col, row + seed))))
+    // Long-uptime safe flip tick & 128-glyph integer hash selection.
+    float flip_rate = ((trail < 1.3) ? 9.0 : (0.9 + 1.9 * uhash(col_u, row_u, seed_u + 53u)))
                     * clamp(opt_flip, 0.0, 2.5);
-    float tick = floor(time * flip_rate + hash(float2(col * 1.7, row * 3.1 + seed)) * 37.0);
-    float id = hash(float2(col + seed * 13.0, row * 7.3 + tick * 1.9));
-
-    float aa = clamp(aa_px / max(cell_sz.y, 1.0), 0.022, 0.14);
-    float g = glyph_alpha(cell_uv, id, aa);
+    float phase = uhash(col_u, row_u, seed_u + 67u);
+    uint tick_u = (uint)floor(fmod(time * flip_rate, 65536.0) + phase * 4096.0);
+    uint glyph_idx = uhash_u(col_u + tick_u * 13u, row_u + wave_u * 7u, seed_u + tick_u * 3u) & 127u;
+    float g = glyph_alpha(cell_uv, glyph_idx);
 
     // Rogue bright glyph flicker sparked by treble or chaos.
-    float rogue_trig = smoothstep(0.96 - 0.10 * saturate(treble + chaos * 0.45), 0.995,
-                                  hash(float2(col * 3.1 + tick * 0.7, row * 2.3 + seed)));
+    float rogue_r = uhash(col_u * 3u + tick_u, row_u * 5u, seed_u + 97u);
+    float rogue_trig = smoothstep(0.96 - 0.10 * saturate(treble + chaos * 0.45), 0.995, rogue_r);
     float rogue = rogue_trig * (treble * 0.85 + chaos * 0.35) * tail_mask;
 
     // Subtle horizontal bass shock-wave gliding through the rain.
-    float shock = 1.0 + bass * 0.45 * (0.5 + 0.5 * sin(q.y * 0.022 - time * 4.2));
+    float shock = 1.0 + bass * 0.45 * (0.5 + 0.5 * sin(q.y * 0.022 - fmod(time * 4.2, WX_TAU)));
 
     float body = g * cell_lum * shock + g * rogue * 0.95;
     float head_flash = g * (head_mask * (0.85 + 0.35 * core_load) + burst_mask * 0.85 + rogue * 0.65)
@@ -219,7 +135,6 @@ float3 effect(float2 uv, float2 px)
     float unit = 1080.0 / height_px;
     float2 q = px * unit;
     float width_q = width_px * unit;
-    float aa_px = max(unit * 1.15, 0.65);
 
     // Sound, master volume, and mute state.
     float muted = (opt_sound > 0.5 && sys_muted.w > 0.5 && sys_muted.x > 0.5) ? 1.0 : 0.0;
@@ -263,11 +178,12 @@ float3 effect(float2 uv, float2 px)
         bg_col   = float3(0.004, 0.009, 0.014);
     }
 
-    // Open-window rain deflection: top-edge spark pool + soft shadow underneath.
+    // Open-window rain deflection: DWM-inset top-edge splash lip + soft shadow underneath.
     float win_shadow = 1.0;
     float win_splash = 0.0;
     if (opt_windows > 0.5 && window_count > 0.5)
     {
+        uint sp_tick = (uint)floor(fmod(time * 14.0, 65536.0));
         int count = min((int)window_count, 16);
         for (int i = 0; i < count; i++)
         {
@@ -282,15 +198,14 @@ float3 effect(float2 uv, float2 px)
                        * smoothstep(wx1 - 5.0, wx1 - 14.0, q.x);
             if (h_in > 0.01)
             {
-                // Tight sparkling splash lip hugging the actual window top edge.
                 float d_top = wy0 - q.y;
                 if (d_top >= 0.0 && d_top <= 8.5)
                 {
-                    float spark = hash(float2(floor(q.x * 0.25), floor(time * 14.0) + (float)i * 7.1));
+                    uint sp_x = (uint)max(floor(q.x * 0.25), 0.0);
+                    float spark = uhash(sp_x, sp_tick, (uint)(i + 1) * 7u);
                     float band = exp(-sq((d_top - 1.5) / 2.8)) * (0.45 + 0.55 * spark);
                     win_splash = max(win_splash, h_in * band);
                 }
-                // Soft shadow/parting veil underneath the window bottom edge.
                 float d_bot = q.y - wy1;
                 if (d_bot >= 0.0 && d_bot <= 120.0)
                 {
@@ -301,35 +216,35 @@ float3 effect(float2 uv, float2 px)
         }
     }
 
-    // Subtle horizontal scan-tear offset driven by chaos & bass (monotonic time).
-    float tear_band = floor(q.y / 14.0);
-    float tear_tick = floor(time * 12.0);
+    // Subtle horizontal scan-tear offset driven by chaos & bass (integer hash, monotonic time).
+    uint tear_band = (uint)max(floor(q.y / 14.0), 0.0);
+    uint tear_tick = (uint)floor(fmod(time * 12.0, 65536.0));
     float tear_trig = step(0.965 - 0.06 * saturate(chaos * 0.5 + bass * 0.5),
-                           hash(float2(tear_band, tear_tick)));
-    float tear_x = (hash(float2(tear_band + 3.1, tear_tick)) - 0.5) * 18.0 * chaos * tear_trig;
+                           uhash(tear_band, tear_tick, 19u));
+    float tear_x = (uhash(tear_band + 3u, tear_tick, 29u) - 0.5) * 18.0 * chaos * tear_trig;
     float2 q_fg = q + float2(tear_x, 0.0);
 
     // Optional soft slower background depth layer.
     float3 color = bg_col;
     if (opt_depth > 0.5)
     {
-        float2 bg = matrix_layer(q + float2(13.0, 7.0), width_q, 0.65, 0.42, 41.3,
+        float2 bg = matrix_layer(q + float2(13.0, 7.0), width_q, 0.65, 0.42, 41u,
                                  bass, treble, net_load * 0.6, chaos * 0.5,
-                                 lerp(1.0, win_shadow, 0.6), aa_px * 1.4);
+                                 lerp(1.0, win_shadow, 0.6));
         color += body_col * bg.x * 0.24 * glow_scale;
         color += head_col * bg.y * 0.14 * glow_scale;
     }
 
     // Sharp foreground rain layer with subtle RGB split on high chaos / bass hits.
     float split = (chaos * 0.9 + bass * 1.1) * tear_trig * 3.2;
-    float2 fg = matrix_layer(q_fg, width_q, 1.0, 1.0, 7.1,
-                             bass, treble, net_load, chaos, win_shadow, aa_px);
+    float2 fg = matrix_layer(q_fg, width_q, 1.0, 1.0, 7u,
+                             bass, treble, net_load, chaos, win_shadow);
     if (split > 0.25)
     {
-        float2 fg_r = matrix_layer(q_fg + float2(split, 0.0), width_q, 1.0, 1.0, 7.1,
-                                   bass, treble, net_load, chaos, win_shadow, aa_px);
-        float2 fg_b = matrix_layer(q_fg - float2(split, 0.0), width_q, 1.0, 1.0, 7.1,
-                                   bass, treble, net_load, chaos, win_shadow, aa_px);
+        float2 fg_r = matrix_layer(q_fg + float2(split, 0.0), width_q, 1.0, 1.0, 7u,
+                                   bass, treble, net_load, chaos, win_shadow);
+        float2 fg_b = matrix_layer(q_fg - float2(split, 0.0), width_q, 1.0, 1.0, 7u,
+                                   bass, treble, net_load, chaos, win_shadow);
         color += float3(body_col.r * fg_r.x, body_col.g * fg.x, body_col.b * fg_b.x) * 0.88 * glow_scale;
     }
     else
