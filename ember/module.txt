@@ -1,0 +1,9 @@
+format=18
+name=Ember
+kind=background
+author=WinEx
+version=1.0
+category=Abstract
+description=Black field with sweeping brush strokes in your accent colour, hot cores and drifting sparks.
+entry=ember.hlsl
+reads=pointer
