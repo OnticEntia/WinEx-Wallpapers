@@ -77,7 +77,7 @@ float pine_row(float2 pt, float count, float max_h, float ground, float seed,
 }
 
 float3 render_above(float2 q, float aspect, float2 sun_p, float sun_vis,
-                    float2 moon_p, float moon_offset_x, float moon_vis,
+                    float2 moon_p, float lunar_phase, float moon_illum, float moon_vis,
                     float pier_x, float2 lantern_p, float flicker, float lantern_power,
                     float night_amt, float golden, float day_amt,
                     float cpu_load, float net_breeze, float is_refl, float aa)
@@ -112,11 +112,12 @@ float3 render_above(float2 q, float aspect, float2 sun_p, float sun_vis,
         col += float3(0.068, 0.036, 0.088) * violet_band;
     }
 
-    // Moon halo (fades gracefully during midday).
+    // Moon halo scaled by true lunar illumination (dim New Moon -> bright Full Moon).
+    float moon_light = lerp(0.18, 1.25, moon_illum);
     float d_moon = length(q - moon_p);
     float3 moon_tint = lerp(float3(0.84, 0.90, 1.0), highlight, 0.18);
     if (moon_vis > 0.01)
-        col += moon_tint * (exp(-d_moon * 6.5) * 0.16 + exp(-d_moon * 2.2) * 0.065) * moon_vis;
+        col += moon_tint * (exp(-d_moon * 6.5) * 0.16 + exp(-d_moon * 2.2) * 0.065) * moon_vis * moon_light;
 
     // Sun Mie scattering & warm atmospheric glow (drawn before mountains so ridges occlude it!).
     float3 sun_tint = lerp(float3(1.00, 0.56, 0.24), float3(1.00, 0.94, 0.80), saturate(day_amt * 0.85 + (1.0 - golden) * 0.3));
@@ -136,7 +137,7 @@ float3 render_above(float2 q, float aspect, float2 sun_p, float sun_vis,
         cloud_v = fbm(float2(q.x * 1.1 - c_drift, q.y * 3.3 + 1.4));
         float cloud = smoothstep(0.42, 0.80, cloud_v) * cloud_mask;
         float sun_lit = exp(-d_sun * 1.8) * saturate(sun_vis + golden * 0.5);
-        float moon_lit = exp(-d_moon * 2.6) * moon_vis;
+        float moon_lit = exp(-d_moon * 2.6) * moon_vis * moon_light;
 
         float3 c_night = lerp(float3(0.045, 0.060, 0.090), moon_tint * 0.34, 0.25 + 0.75 * moon_lit);
         float3 c_day   = lerp(float3(0.16, 0.22, 0.30), float3(0.48, 0.54, 0.62), 0.35 + 0.65 * sun_lit);
@@ -170,18 +171,23 @@ float3 render_above(float2 q, float aspect, float2 sun_p, float sun_vis,
         col = lerp(col, s_face, s_disc * sun_vis);
     }
 
-    // Crisp Moon following the real lunar phase with additive earthshine (zero halo bite).
+    // Physically accurate 3D illuminated Moon sphere with smooth terminator, subtle maria & additive earthshine.
     float r_m = 0.044;
-    if (moon_vis > 0.01 && d_moon < r_m + 0.025)
+    if (moon_vis > 0.01 && d_moon < r_m + 0.012)
     {
         float disc = smoothstep(r_m + aa, r_m - aa, d_moon);
-        float shadow = smoothstep(r_m * 0.90 + aa, r_m * 0.90 - aa,
-                                  length(q - (moon_p + float2(moon_offset_x, -0.008))));
-        float crescent = disc * (1.0 - shadow);
-        float earthshine = disc * shadow;
-        float3 moon_face = lerp(float3(0.92, 0.95, 1.0), highlight, 0.16);
-        col += moon_tint * 0.028 * earthshine * moon_vis;
-        col = lerp(col, moon_face, crescent * moon_vis);
+        float2 mp = (q - moon_p) / r_m;
+        float r2 = dot(mp, mp);
+        float3 N = normalize(float3(mp.x, -mp.y, sqrt(max(1.0 - r2, 0.0))));
+        float phi = lunar_phase * WX_TAU;
+        float3 L = normalize(float3(sin(phi), 0.14 * sin(phi), -cos(phi)));
+        float lit_mask = smoothstep(-0.04, 0.08, dot(N, L));
+        float limb = 0.86 + 0.14 * pow(max(N.z, 0.0), 0.35);
+        float maria = fbm(mp * 2.4 + float2(3.1, 1.7));
+        float albedo = lerp(0.84, 1.06, smoothstep(0.32, 0.78, maria));
+        float3 moon_face = lerp(float3(0.92, 0.95, 1.0), highlight, 0.14) * albedo * limb;
+        col += moon_tint * 0.036 * albedo * disc * (1.0 - lit_mask) * moon_vis;
+        col = lerp(col, moon_face, disc * lit_mask * moon_vis);
     }
 
     // Three layered misty mountain ranges with directional dawn/dusk rim haze.
@@ -330,11 +336,13 @@ float3 effect(float2 uv, float2 px)
     float2 moon_p = float2(moon_x, HORIZON_Y - moon_elev * 0.42);
     float moon_vis = smoothstep(-0.07, 0.12, moon_elev) * lerp(0.12, 1.0, saturate(night_amt + golden * 0.70));
 
-    float days = (date.x - 2000.0) * 365.2425 + date.w - 6.0;
-    float lunar_phase = frac(days / 29.530588);
-    float lit = 0.5 - 0.5 * cos(lunar_phase * WX_TAU);
-    float side = (lunar_phase < 0.5) ? -1.0 : 1.0;
-    float moon_offset_x = side * lerp(0.015, 0.058, lit);
+    // Exact float32-safe lunar phase from 2000-01-06 18:14 UT New Moon epoch.
+    float yr = date.x - 2000.0;
+    float leaps = floor((yr - 1.0) / 4.0) - floor((yr - 1.0) / 100.0) + floor((yr - 1.0) / 400.0) + 1.0;
+    float days_since_nm = yr * 365.0 + leaps + (date.w - 1.0) + (hr / 24.0) - 5.7597;
+    float lunar_phase = frac(days_since_nm / 29.530588861); // 0=New, 0.25=1st Qtr, 0.5=Full, 0.75=Last Qtr
+    float moon_illum = 0.5 - 0.5 * cos(lunar_phase * WX_TAU);
+    float moon_light = lerp(0.18, 1.25, moon_illum);
 
     float pier_x = (0.77 - 0.5) * aspect;
     float2 lantern_p = float2(pier_x - 0.055, HORIZON_Y - 0.036);
@@ -359,7 +367,7 @@ float3 effect(float2 uv, float2 px)
     float3 color;
     if (uv.y <= HORIZON_Y)
     {
-        color = render_above(p, aspect, sun_p, sun_vis, moon_p, moon_offset_x, moon_vis,
+        color = render_above(p, aspect, sun_p, sun_vis, moon_p, lunar_phase, moon_illum, moon_vis,
                              pier_x, lantern_p, flicker, lantern_power,
                              night_amt, golden, day_amt, cpu_load, net_breeze, 0.0, aa);
     }
@@ -394,7 +402,7 @@ float3 effect(float2 uv, float2 px)
 
         // True mirrored reflection sampled through the rippled lake surface.
         float2 refl_q = float2(p.x + dx, HORIZON_Y - depth * 0.90 + dy);
-        float3 refl = render_above(refl_q, aspect, sun_p, sun_vis, moon_p, moon_offset_x, moon_vis,
+        float3 refl = render_above(refl_q, aspect, sun_p, sun_vis, moon_p, lunar_phase, moon_illum, moon_vis,
                                    pier_x, lantern_p, flicker, lantern_power,
                                    night_amt, golden, day_amt, cpu_load, net_breeze, 1.0, aa * 1.4);
 
@@ -418,7 +426,7 @@ float3 effect(float2 uv, float2 px)
             color += s_glit * sun_col * broken_s * (0.18 + 0.08 * a_bass + 0.03 * a_level) * sun_vis * shore_fade;
         }
 
-        // Silver-blue Moonbeam glitter track centered at moon_p.x.
+        // Silver-blue Moonbeam glitter track centered at moon_p.x, scaled by lunar phase.
         if (moon_vis > 0.01)
         {
             float mx_off = (p.x + dx * 1.4) - moon_p.x;
@@ -426,7 +434,7 @@ float3 effect(float2 uv, float2 px)
             float moon_col = exp(-sq(mx_off / moon_w)) * exp(-depth * 3.1);
             float broken_m = 0.50 + 0.50 * sin(64.0 * log(depth + 0.018) - fmod(time * 1.1, T_WRAP) + n_wave * 2.2);
             color += lerp(float3(0.76, 0.85, 0.98), highlight, 0.2)
-                   * moon_col * broken_m * (0.13 + 0.08 * a_bass + 0.03 * a_level) * moon_vis * shore_fade;
+                   * moon_col * broken_m * (0.13 + 0.08 * a_bass + 0.03 * a_level) * moon_vis * moon_light * shore_fade;
         }
 
         // Warm flickering lantern reflection shimmer scaled by GPU warmth.

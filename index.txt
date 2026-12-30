@@ -43,7 +43,7 @@ starchart	1.3	WinEx	module.txt	starchart.hlsl
 #files	starchart	1082be540ec9cebe	ccadf5fa4ad362b5
 starfield	1.2	WinEx	module.txt	starfield.hlsl
 #files	starfield	15420a3ebe43e80f	5bc2dda21c946777
-stillwater	1.3	WinEx	module.txt	stillwater.hlsl
-#files	stillwater	ea759a484d708a81	e252c5df6c9b3c8b
+stillwater	1.4	WinEx	module.txt	stillwater.hlsl
+#files	stillwater	68e3629130063ed2	324aa1e85221f44a
 strings	1.0	WinEx	module.txt	strings.hlsl
 #files	strings	ba7d1c4592919cad	db0842bfe5976615
