@@ -2,7 +2,7 @@ format=28
 name=Star chart
 kind=background
 author=WinEx
-version=1.2
+version=1.3
 description=A live celestial star chart for your place, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.
 category=Nature
 entry=starchart.hlsl
@@ -13,7 +13,7 @@ reading=up,network.up,,0.4
 # each one as opt_<key>.
 option=style,choice,Projection,panoramic,panoramic|planisphere
 option=place,text,Place,
-option=label,toggle,Show place and time,on
+option=label,choice,Place and time,24-hour,24-hour|12-hour|off
 option=lines,toggle,Constellation lines,on
 option=grid,toggle,Celestial grid & ecliptic,on
 option=glitter,slider,Living glitter & meteors,1,0,2
@@ -26,5 +26,6 @@ value=lat,where,results.0.latitude,number:2,40.71
 value=lon,where,results.0.longitude,number:2,-74.01
 value=town,where,results.0.name,text,New York
 
-text=3%,94%,13,left,regular,dim?label,{net:town} · {hh}:{mm}{net:status}
-text=97%,95%,10,right,regular,dim?label,Geocoding by Open-Meteo.com
+text=3%,94%,13,left,regular,dim?label=24-hour,{net:town} · {hh}:{mm}{net:status}
+text=3%,94%,13,left,regular,dim?label=12-hour,{net:town} · {h}:{mm} {ampm}{net:status}
+text=97%,95%,10,right,regular,dim?label!=off,Geocoding by Open-Meteo.com
