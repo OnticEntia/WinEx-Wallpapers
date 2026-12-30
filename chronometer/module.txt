@@ -1,8 +1,8 @@
-format=27
+format=28
 name=Chronometer
 kind=background
 author=WinEx
-version=1.1
+version=1.2
 description=An architectural desktop instrument surface: precision clock, live audio and volume arcs, per-core CPU ring, GPU, memory, disk and network meters with rolling history graphs. No boxes.
 category=Abstract
 entry=chronometer.hlsl
@@ -23,10 +23,32 @@ history=down,180
 history=mem,180
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
-option=layout,choice,Layout,auto,auto|twin|single
 option=clock24,choice,Clock,24-hour,24-hour|12-hour
 option=numbers,toggle,Digital readouts,on
 option=graphs,toggle,Rolling history curves,on
 option=sound,toggle,Audio corona,on
 option=grid,toggle,Drafting hairlines,on
 option=glow,slider,Brightness,1,0.4,1.8
+
+# Native DirectWrite readouts positioned responsively with % of the canvas.
+text=25%,11.5%,11,center,semibold,dim?numbers,VOLUME
+text=25%,49.5%,44,center,light,white?numbers&clock24=24-hour,{hh}:{mm}
+text=25%,49.5%,40,center,light,white?numbers&clock24=12-hour,{h}:{mm} {ampm}
+
+text=75%,32.5%,56,center,light,white?numbers,{sys:cpu.n}
+text=75%,40.5%,11,center,semibold,dim?numbers,CPU
+
+text=62%,59.2%,26,center,light,white?numbers,{sys:gpu.n}
+text=62%,63.0%,11,center,regular,dim?numbers,{sys:gtemp}
+text=62%,68.6%,11,center,semibold,dim?numbers,GPU
+
+text=75%,60.0%,26,center,light,white?numbers,{sys:mem.n}
+text=75%,68.6%,11,center,semibold,dim?numbers,MEM
+
+text=88%,60.0%,26,center,light,white?numbers,{sys:disk.n}
+text=88%,68.6%,11,center,semibold,dim?numbers,DISK
+
+text=8%,78%,12,left,regular,dim?graphs,MEMORY · {sys:mem}
+text=56%,78%,12,left,regular,dim?graphs,CPU · {sys:cpu}
+text=69%,78%,12,left,regular,dim?graphs,GPU · {sys:gpu} · {sys:gtemp}
+text=82%,78%,12,left,regular,dim?graphs,NET · {sys:down}

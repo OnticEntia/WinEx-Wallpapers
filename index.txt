@@ -1,12 +1,14 @@
 WinEx module index 1
+atmosphere	1.0	WinEx	atmosphere.hlsl	module.txt
+#files	atmosphere	7064fe37b22367e1	e56364bad92aec38
 bokeh	1.1	WinEx	bokeh.hlsl	module.txt
 #files	bokeh	51944480d4d06176	81d58ab9b814de25
 caustics	1.1	WinEx	caustics.hlsl	module.txt
 #files	caustics	32454b70aef7c41b	33b3652a35306c74
 chladni	1.0	WinEx	chladni.hlsl	module.txt
 #files	chladni	a0980679c0c9bb92	9361cc4bf840575f
-chronometer	1.1	WinEx	chronometer.hlsl	module.txt
-#files	chronometer	60b4d6ef8dd92a8e	181ff591b8ab4623
+chronometer	1.2	WinEx	chronometer.hlsl	module.txt
+#files	chronometer	dda0b272e801ec08	2dc0fa12e693c80a
 circuit	1.2	WinEx	circuit.hlsl	module.txt
 #files	circuit	996d62993dc86476	4aa672f100637245
 contours	1.2	WinEx	contours.hlsl	module.txt
@@ -37,8 +39,8 @@ skyline	1.0	WinEx	module.txt	skyline.hlsl
 #files	skyline	27038570c616c081	b5b7b42bf04f3edd
 snowfall	1.1	WinEx	module.txt	snowfall.hlsl
 #files	snowfall	50539789c1db4b72	2753c4abb8a3168e
-starchart	1.1	WinEx	module.txt	starchart.hlsl
-#files	starchart	845b2180bccc848a	febe9db766e2af84
+starchart	1.2	WinEx	module.txt	starchart.hlsl
+#files	starchart	c38080d7bf77ce0c	ccadf5fa4ad362b5
 starfield	1.2	WinEx	module.txt	starfield.hlsl
 #files	starfield	15420a3ebe43e80f	5bc2dda21c946777
 stillwater	1.2	WinEx	module.txt	stillwater.hlsl

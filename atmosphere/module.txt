@@ -1,0 +1,50 @@
+format=28
+name=Atmosphere
+kind=background
+author=WinEx
+version=1.0
+description=A live panoramic alpine sky shaped by your weather and temperature: clouds, fog, rain, snow and lightning shift from frost blue to warm amber, with native weather readouts.
+category=Nature
+entry=atmosphere.hlsl
+# What the user can change, in the module options window; the shader reads
+# each one as opt_<key>.
+option=place,text,Place,
+option=units,choice,Temperature,celsius,celsius|fahrenheit
+option=sky,choice,Try a sky,live,live|clear|fog|rain|snow|storm
+option=position,choice,Readout position,left,left|centre|right|off
+option=temp_mood,toggle,Temperature shifts colours,on
+option=clock,toggle,Show clock,on
+
+# Going online. Nothing is asked until the user allows this module, and
+# then only of these two sites.
+site=geocoding-api.open-meteo.com
+site=api.open-meteo.com
+fetch=where,7d,https://geocoding-api.open-meteo.com/v1/search?name={opt:place}&count=1&language=en&format=json
+value=lat,where,results.0.latitude,number:2,48.85
+value=lon,where,results.0.longitude,number:2,2.35
+value=town,where,results.0.name,text,Paris
+fetch=now,30m,https://api.open-meteo.com/v1/forecast?latitude={net:lat}&longitude={net:lon}&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&temperature_unit={opt:units}
+value=temp,now,current.temperature_2m,number:0,18
+value=feels,now,current.apparent_temperature,number:0,16
+value=code,now,current.weather_code,number:0,2
+value=day,now,current.is_day,number:0,1
+value=wind,now,current.wind_speed_10m,number:0,14
+map=condition,code,0:Clear|1:Mostly clear|2:Partly cloudy|3:Overcast|45:Fog|48:Freezing fog|51:Light drizzle|53:Drizzle|55:Heavy drizzle|56:Freezing drizzle|57:Freezing drizzle|61:Light rain|63:Rain|65:Heavy rain|66:Freezing rain|67:Freezing rain|71:Light snow|73:Snow|75:Heavy snow|77:Snow grains|80:Light showers|81:Showers|82:Heavy showers|85:Snow showers|86:Heavy snow showers|95:Thunderstorm|96:Thunderstorm, hail|97:Heavy thunderstorm|99:Thunderstorm, hail|*:Weather
+
+# Native DirectWrite readouts positioned with % of the canvas.
+text=25%,15%,104,center,light,white?position=left,{net:temp}°
+text=25%,28%,22,center,semibold,highlight?position=left,{net:condition}{net:status}
+text=25%,33%,14,center,regular,dim?position=left,{net:town} · Feels {net:feels}°
+text=25%,37.5%,16,center,light,dim?position=left&clock,{hh}:{mm}
+
+text=50%,15%,104,center,light,white?position=centre,{net:temp}°
+text=50%,28%,22,center,semibold,highlight?position=centre,{net:condition}{net:status}
+text=50%,33%,14,center,regular,dim?position=centre,{net:town} · Feels {net:feels}°
+text=50%,37.5%,16,center,light,dim?position=centre&clock,{hh}:{mm}
+
+text=75%,15%,104,center,light,white?position=right,{net:temp}°
+text=75%,28%,22,center,semibold,highlight?position=right,{net:condition}{net:status}
+text=75%,33%,14,center,regular,dim?position=right,{net:town} · Feels {net:feels}°
+text=75%,37.5%,16,center,light,dim?position=right&clock,{hh}:{mm}
+
+text=98%,96%,10,right,regular,dim,Weather data by Open-Meteo.com

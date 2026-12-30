@@ -1,9 +1,9 @@
-format=19
+format=28
 name=Star chart
 kind=background
 author=WinEx
-version=1.1
-description=A live celestial star chart for your latitude, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.
+version=1.2
+description=A live celestial star chart for your place, date and time: real constellations wheel across the sky with an ecliptic arc, subtle stardust glitter, shooting stars and sound-lit lines.
 category=Nature
 entry=starchart.hlsl
 reads=audio,cpu,network
@@ -12,9 +12,19 @@ reading=up,network.up,,0.4
 # What the user can change, in the module options window; the shader reads
 # each one as opt_<key>.
 option=style,choice,Projection,panoramic,panoramic|planisphere
-option=lat,slider,Latitude,40,-60,70
-option=lon,slider,Longitude,-95,-180,180
+option=place,text,Place,
+option=label,toggle,Show place and time,on
 option=lines,toggle,Constellation lines,on
 option=grid,toggle,Celestial grid & ecliptic,on
 option=glitter,slider,Living glitter & meteors,1,0,2
 option=palette,choice,Style,midnight,midnight|brass|theme
+
+# Going online to resolve the typed place name to latitude/longitude.
+site=geocoding-api.open-meteo.com
+fetch=where,7d,https://geocoding-api.open-meteo.com/v1/search?name={opt:place}&count=1&language=en&format=json
+value=lat,where,results.0.latitude,number:2,40.71
+value=lon,where,results.0.longitude,number:2,-74.01
+value=town,where,results.0.name,text,New York
+
+text=3%,94%,13,left,regular,dim?label,{net:town} · {hh}:{mm}{net:status}
+text=97%,95%,10,right,regular,dim?label,Geocoding by Open-Meteo.com

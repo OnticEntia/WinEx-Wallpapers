@@ -1,8 +1,9 @@
-// Star chart: a live celestial atlas computed from your latitude, longitude,
-// date, and local clock. Forty-nine real J2000 bright stars and thirty-seven
-// constellation edges wheel slowly across the sky around your Local Sidereal
-// Time, laid over a tilted Milky Way dust band, RA/Dec celestial graticule,
-// and an ecliptic arc carrying approximate Sun and Moon markers.
+// Star chart: a live celestial atlas computed from your place (via
+// Open-Meteo geocoding), date, and local clock. Forty-nine real J2000 bright
+// stars and thirty-seven constellation edges wheel slowly across the sky
+// around your Local Sidereal Time, laid over a tilted Milky Way dust band,
+// RA/Dec celestial graticule, and an ecliptic arc carrying approximate Sun
+// and Moon markers.
 //
 // In `panoramic` mode the sky sweeps seamlessly across single or dual-monitor
 // widths with no seam down the middle. In `planisphere` mode, dual monitors
@@ -222,10 +223,12 @@ float3 effect(float2 uv, float2 px)
     float ui_scale = max(height_px / 1080.0, 0.35);
     float2 p = float2((uv.x - 0.5) * aspect, uv.y);
 
-    // Local Sidereal Time & observer latitude.
-    float tz_off = opt_lon - round(opt_lon / 15.0) * 15.0;
+    // Local Sidereal Time & observer latitude (from Open-Meteo geocoding, fallback 40N 95W).
+    float obs_lat = (net_has_lat > 0.5 && net_has_lon > 0.5) ? net_lat : 40.0;
+    float obs_lon = (net_has_lat > 0.5 && net_has_lon > 0.5) ? net_lon : -95.0;
+    float tz_off = obs_lon - round(obs_lon / 15.0) * 15.0;
     float lst = WX_TAU * frac((date.w - 265.0) / 365.2422 + clock.x * 1.0027379 / 24.0 + tz_off / 360.0);
-    float lat_r = radians(opt_lat);
+    float lat_r = radians(obs_lat);
 
     // Living system metrics (all animations remain strictly monotonic on `time`).
     float living = clamp(opt_glitter, 0.0, 2.0);
