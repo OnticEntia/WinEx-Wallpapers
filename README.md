@@ -7,7 +7,7 @@ windows.
 Download WinEx from <https://onticentia.ai/dl/winex>.
 
 WinEx fetches from this collection when you choose **Get modules** in its
-Library, or run:
+Settings, get one on the **Store** page, or run:
 
 ```powershell
 winex --fetch
@@ -24,11 +24,12 @@ A module is a folder of plain files:
 - one pixel shader (`.hlsl`), which draws the picture.
 - optionally one picture (`.png`, `.jpg`, `.jpeg`, `.bmp` or `.webp`),
   named by `picture=` in the manifest, which the shader can draw from.
-  No wallpaper here has one yet.
 
 A module holds no program code. The shader runs on the graphics card,
 where it can draw but cannot read files, use the network or touch other
-programs. A background cannot go online. When WinEx fetches a module it
+programs. A background can show something from the internet, such as the
+weather, only if its manifest names the sites, and WinEx asks you before
+the first request; most here use none. When WinEx fetches a module it
 checks it before installing it, and installs only text, shader and
 picture files.
 
@@ -47,7 +48,7 @@ you to judge.
 
 WinEx keeps where each module was installed from, and goes by that, not
 by what a module says about itself. A module that did not come from the
-official collections carries a mark on its Library card, **Not official**
+official collections carries a mark on its card, **Not official**
 or **Local**, with its source named. No other collection can replace a
 wallpaper you fetched from this one, even if it lists the same id and
 the same author.
@@ -131,7 +132,7 @@ That installs the modules they are missing and updates the ones that
 came from your address, when their `version` has changed. A module they
 already have from another source under the same id is skipped, with the
 reason given, and the rest is installed. Your modules are marked **Not
-official** in their Library, with your address named.
+official** on their cards, with your address named.
 
 ## Working on this collection
 
@@ -141,7 +142,7 @@ To try a change, install the folder over the installed module:
 winex --install .\<id> --replace
 ```
 
-That makes it a local module, marked **Local** in the Library, and the
+That makes it a local module, marked **Local** on its card, and the
 official collection no longer replaces it. To get the published one
 back, delete the module's folder in `%APPDATA%\WinEx\modules` and run
 `winex --fetch`.
