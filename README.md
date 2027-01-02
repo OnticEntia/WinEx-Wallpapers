@@ -6,9 +6,9 @@ windows.
 
 Download WinEx from <https://onticentia.ai/dl/winex>.
 
-WinEx fetches from this collection when you get one on the **Store** page
-of its Settings. **Get the whole Store** there gets everything you are
-missing from the three official collections, as does:
+WinEx fetches from this collection when you get one: open the **Background**
+page of its Settings and switch to **Discover**. To get everything you are
+missing from the three official collections at once:
 
 ```powershell
 winex --fetch
